@@ -814,32 +814,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
   #planBody .more { color: var(--muted); font-size: 13px; margin-left: 4px; }
   #planBody .air { margin: 0 0 6px; padding: 7px 9px; background: #f1f3f5; border-radius: 6px; font-size: 13px; }
   #planBody .tip { margin-top: 8px; padding: 8px; background: #fff9db; border-radius: 6px; }
-  #planBody .guide { margin-top: 14px; padding-top: 10px; border-top: 2px solid var(--line); }
-  #planBody .guide-title { margin: 0 0 8px; font-size: 14px; }
-  #planBody .guide details { margin: 7px 0; border: 1px solid var(--line); border-radius: 9px; background: #fff; overflow: hidden; }
-  #planBody .guide summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 11px; cursor: pointer; font-weight: 700; list-style: none; }
-  #planBody .guide summary::-webkit-details-marker { display:none; }
-  #planBody .guide summary:after { content: '＋'; color: var(--muted); }
-  #planBody .guide details[open] summary:after { content: '－'; }
-  #planBody .guide summary small { margin: 0; color: var(--muted); font-weight: 400; }
-  #planBody .guide-list { padding: 0 9px 8px; }
-  #planBody .guide-group-title { margin: 8px 2px 2px; padding: 6px 8px; border-radius: 6px; background: #f8f9fa; color: #495057; font-size: 12px; font-weight: 700; }
-  #planBody .guide-group-title.recommended { background: #eef6ff; color: #1864ab; }
-  #planBody .guide-group-title .count { float: right; color: var(--muted); font-weight: 500; }
-  #planBody .guide-card { padding: 9px 2px; border-top: 1px solid #f1f3f5; line-height: 1.45; }
-  #planBody .guide-card:first-child { border-top: 0; }
-  #planBody .guide-card-row { display: flex; align-items: flex-start; gap: 9px; }
-  #planBody .guide-thumb { flex: 0 0 88px; width: 88px; height: 68px; object-fit: cover; border-radius: 7px; background: #f1f3f5; }
-  #planBody .guide-content { min-width: 0; flex: 1; }
-  #planBody .guide-name { font-weight: 700; color: var(--ink); }
-  #planBody .guide-desc { display: block; margin: 3px 0; color: #495057; font-size: 12px; }
-  #planBody .guide-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
-  #planBody .guide-tags span { margin: 0; padding: 1px 6px; border-radius: 8px; background: #f1f3f5; color: #495057; font-size: 12px; }
-  #planBody .guide-tags .scheduled { background: #fff3bf; color: #8a6500; }
-  #planBody .guide-tags .baby { background: #e7f5ff; color: #1971c2; }
-  #planBody .guide-tags .rain { background: #e5dbff; color: #6741d9; }
-  #planBody .guide-card a { display: inline-block; margin-top: 4px; color: #1971c2; font-size: 12px; }
-  #planBody .guide-empty { padding: 8px 2px; color: var(--muted); font-size: 12px; }
   /* 여행 가이드는 우측 일정 패널에서 분리해 화면 하단의 넓은 드로어로 표시 */
   #guideDock { position: fixed; z-index: 1100; left: 10px; right: 56px; bottom: 10px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.98); box-shadow: 0 4px 20px rgba(30,24,32,.2); overflow: hidden; display: none; }
   body[data-mode="plan"] #guideDock:not(.empty) { display: block; }
@@ -856,47 +830,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
   #guideDock.open { height: min(var(--guide-height, 58vh), calc(100vh - 24px)); max-height:calc(100vh - 24px); display:flex; flex-direction:column; }
   #guideDock .dock-content { display:none; flex:1 1 auto; min-height:0; overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain; padding:0 14px 18px; scrollbar-width:thin; }
   #guideDock.open .dock-content { display:block; }
-  #guideDock .guide details { min-height:0; }
-  #guideDock .guide-list { min-height:0; }
-  #guideDock .guide-track { align-items:stretch; overflow-x:auto; overflow-y:visible; }
-  #guideDock .guide { margin:0; padding:0; border:0; }
-  #guideDock .guide-title { display:none; }
-  #guideDock .guide details { margin:8px 0; border:1px solid var(--line); border-radius:9px; background:#fff; overflow:hidden; }
-  #guideDock .guide summary { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 13px; cursor:pointer; font-weight:800; list-style:none; background:#f8f9fa; }
-  #guideDock .guide summary::-webkit-details-marker { display:none; }
-  #guideDock .guide summary:after { content:'＋'; color:var(--muted); }
-  #guideDock .guide details[open] summary:after { content:'－'; }
-  #guideDock .guide summary small { margin:0; color:var(--muted); font-weight:400; }
-  #guideDock .guide-list { display:flex; flex-direction:column; gap:12px; padding:10px; }
-  #guideDock .guide-group { min-width:0; }
-  #guideDock .guide-group-title { margin:0 0 8px; padding:7px 10px; border-radius:7px; background:#f1f3f5; color:#495057; font-size:12px; font-weight:800; }
-  #guideDock .guide-group-title.recommended { background:#eef6ff; color:#1864ab; }
-  #guideDock .guide-group-title .count { float:right; color:var(--muted); font-weight:500; }
-  #guideDock .guide-track { display:flex; gap:12px; overflow-x:auto; overflow-y:hidden; padding:1px 1px 10px; scroll-snap-type:x proximity; scrollbar-width:thin; }
-  #guideDock .guide-card { flex:0 0 410px; box-sizing:border-box; min-width:0; padding:12px; border:1px solid #edf0f2; border-radius:9px; line-height:1.5; scroll-snap-align:start; }
-  #guideDock .guide-card-row { display:flex; align-items:flex-start; gap:13px; }
-  #guideDock .hotel-thumb { flex:0 0 72px; width:72px; height:72px; display:flex; align-items:center; justify-content:center; border-radius:7px; background:#fff4e6; color:#8a5a00; }
-  #guideDock .hotel-thumb svg { width:32px; height:32px; }
-  #guideDock :is(summary, .guide-name) svg { width:16px; height:16px; margin-right:4px; vertical-align:-3px; color:var(--muted); }
-  #guideDock .hotel-badge { background:#fff4e6 !important; color:#b35c00 !important; }
-  #guideDock .hotel-card { background:#fffdfa; }
-  #guideDock .guide-thumb { flex:0 0 156px; width:156px; height:116px; object-fit:cover; border-radius:7px; background:#f1f3f5; }
-  #guideDock .guide-content { min-width:0; flex:1; }
-  #guideDock .guide-name { font-size:14px; font-weight:800; color:var(--ink); }
-  #guideDock .guide-desc { display:block; margin:4px 0; color:#495057; font-size:12px; }
-  #guideDock .guide-price { display:inline-block; margin:4px 0 2px; padding:3px 7px; border-radius:6px; background:#fff4e6; color:#9c5700; font-size:12px; font-weight:700; }
-  #guideDock .guide-tags { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
-  #guideDock .guide-tags span { margin:0; padding:2px 7px; border-radius:10px; background:#f1f3f5; color:#495057; font-size:12px; }
-  #guideDock .guide-tags .scheduled { background:#fff3bf; color:#8a6500; }
-  #guideDock .guide-tags .baby { background:#e7f5ff; color:#1971c2; }
-  #guideDock .guide-tags .rain { background:#e5dbff; color:#6741d9; }
-  #guideDock .guide-card a { display:inline-block; margin-top:6px; color:#1971c2; font-size:12px; }
-  #guideDock .guide-empty { flex:0 0 100%; padding:10px; color:var(--muted); font-size:12px; }
   @media (max-width:700px) {
     #guideDock { left:6px; right:6px; bottom:6px; }
     #guideDock.open { height:min(62vh, 620px); max-height:calc(100vh - 16px); }
-    #guideDock .guide-card { flex-basis:min(84vw, 410px); }
-    #guideDock .guide-thumb { flex-basis:120px; width:120px; height:90px; }
   }
   .step-label { background: #fff; border: 1px solid var(--brand); color: var(--brand); font-weight: bold; font-size: 12px; padding: 1px 6px; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
   .step-label::before { display: none; }
@@ -1016,23 +952,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
   #guideDock.open { height: min(34vh, 310px); min-height: 220px; max-height: calc(100vh - 24px); }
   #guideDock .dock-head { min-height: 40px; flex: 0 0 40px; }
   #guideDock .dock-content { padding: 0 12px 10px; }
-  #guideDock .guide details { margin: 5px 0; }
-  #guideDock .guide summary { padding: 7px 11px; }
-  #guideDock .guide-list { gap: 7px; padding: 7px; }
-  #guideDock .guide-group-title { margin-bottom: 5px; padding: 5px 9px; }
-  #guideDock .guide-track { gap: 9px; padding-bottom: 6px; }
-  #guideDock .guide-card { flex-basis: 390px; padding: 8px 10px; line-height: 1.35; }
-  #guideDock .guide-card-row { gap: 10px; }
-  #guideDock .guide-thumb { flex-basis: 112px; width: 112px; height: 84px; }
-  #guideDock .guide-name { font-size: 13px; }
-  #guideDock .guide-desc { margin: 2px 0; font-size: 12px; }
-  #guideDock .guide-tags { gap: 3px; margin-top: 4px; }
-  #guideDock .guide-tags span { padding: 1px 6px; font-size: 12px; }
-  #guideDock .guide-card a { margin-top: 3px; font-size: 12px; }
   @media (max-width:700px) {
     #guideDock.open { height: min(40vh, 280px); min-height: 190px; max-height: calc(100vh - 16px); }
-    #guideDock .guide-card { flex-basis: min(84vw, 390px); }
-    #guideDock .guide-thumb { flex-basis: 96px; width: 96px; height: 72px; }
   }
 </style>
 
@@ -1042,23 +963,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
   #guideDock .dock-head { flex: 0 0 40px !important; min-height:40px !important; }
   #guideDock .dock-content { display:none; flex:1 1 auto !important; min-height:0 !important; overflow-y:auto !important; overflow-x:hidden !important; overscroll-behavior:contain; padding:0 12px 12px !important; scrollbar-width:thin; }
   #guideDock.open .dock-content { display:block !important; }
-  #guideDock .guide-list { display:flex !important; flex-direction:column !important; gap:8px !important; min-height:0 !important; padding:7px !important; }
-  #guideDock .guide-group { display:block !important; width:100% !important; min-width:0 !important; }
-  #guideDock .guide-track { display:flex !important; flex-direction:row !important; flex-wrap:nowrap !important; width:100% !important; min-width:0 !important; overflow-x:auto !important; overflow-y:hidden !important; gap:9px !important; padding:2px 2px 9px !important; scrollbar-width:thin; -webkit-overflow-scrolling:touch; }
-  #guideDock .guide-card { flex:0 0 390px !important; min-width:0 !important; }
-  #guideDock .guide-empty { flex:0 0 280px !important; }
   @media (max-width:700px) {
     #guideDock.open { height:min(48vh,420px) !important; min-height:220px !important; }
-    #guideDock .guide-card { flex-basis:min(84vw,390px) !important; }
   }
 </style>
 
 
-<style id="hotelCategoryStyles">
-  #guideDock .hotel-guide-note { padding:8px 10px; border-radius:8px; background:#fff8e7; color:#76520b; font-size:12px; line-height:1.45; }
-  #guideDock .hotel-group-hint { margin:-2px 0 5px; color:var(--muted); font-size:12px; }
-  #guideDock .hotel-card .hotel-thumb { background:#fff4e6; }
-</style>
+
 
 
 <style id="guideResizableFix">
@@ -1076,9 +987,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     display: flex !important;
     align-items: center;
     justify-content: center;
-    flex: 0 0 26px !important;
-    height: 26px !important;
-    min-height: 26px !important;
+    flex: 0 0 18px !important;
+    height: 18px !important;
+    min-height: 18px !important;
     cursor: ns-resize !important;
     touch-action: none !important;
     user-select: none;
@@ -1087,14 +998,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
     border-bottom: 1px solid #e9ecef;
   }
   #guideDock .dock-resize:before {
-    content: "↕ 드래그하여 가이드 높이 조절";
-    color: #687078;
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 1;
-    padding: 4px 10px;
-    border-radius: 12px;
-    background: #e9ecef;
+    content: "";
+    width: 44px;
+    height: 4px;
+    border-radius: 2px;
+    background: #ced4da;
     pointer-events: none;
   }
   #guideDock .dock-resize:after {
@@ -1129,30 +1037,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
   /* Adaptive layout: schedule and dock reserve separate screen areas on both desktop and mobile. */
   #guideDock.open { height: var(--guide-height, min(50vh, 450px)) !important; min-height: 190px !important; max-height: calc(100vh - 16px) !important; }
   #guideDock .dock-content { overflow-y: auto !important; overflow-x: hidden !important; overscroll-behavior: contain; scrollbar-width: thin; }
-  #guideDock .guide-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 8px 2px; margin: 0 0 5px; background: rgba(255,255,255,.97); border-bottom: 1px solid #edf0f2; }
-  #guideDock .guide-toolbar > span { font-size: 12px; color: #687078; font-weight: 700; margin-right: 2px; }
-  #guideDock .guide-toolbar button { min-height: 32px; padding: 5px 10px; border: 1px solid #dee2e6; border-radius: 18px; background: #fff; color: #495057; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
-  #guideDock .guide-toolbar button.on { border-color: var(--brand-line); background: var(--brand-soft); color: var(--brand-ink); }
-  #guideDock .guide-toolbar button b { margin-left: 3px; }
-  #guideDock .guide-toolbar small { margin-left: auto; color: var(--muted); font-size: 12px; }
-  #guideDock .guide-toolbar small.hot { color: var(--brand-ink); font-weight: 700; }
-  #guideDock .guide-card { transition: border-color .15s ease, background .15s ease; }
-  #guideDock .guide-card:hover { border-color: #ced4da; }
-  #guideDock .guide-card.is-favorite { border-color: #f08c00; background: #fffdf5; }
-  #guideDock .guide-card.is-visited { box-shadow: inset 3px 0 0 #2f9e44; }
-  #guideDock .guide-card[hidden], #guideDock .guide-group[hidden], #guideDock .guide details[hidden], #guideDock .guide-empty[hidden] { display: none !important; }
-  #guideDock .guide-links { display:flex; flex-wrap:wrap; gap:12px; }
-  #guideDock .guide-links a { margin-top: 5px; }
-  #guideDock .guide-actions { display:flex; flex-wrap:wrap; gap:6px; margin-top:7px; }
-  #guideDock .guide-action-btn { min-height:30px; padding:4px 9px; border:1px solid #dee2e6; border-radius:7px; background:#fff; color:#495057; font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
-  #guideDock .guide-action-btn.selected { border-color:#ffd43b; background:#fff9db; color:#8a6500; }
-  #guideDock .guide-action-btn.visited { border-color:#b2f2bb; background:#ebfbee; color:#2b8a3e; }
-  #guideDock .guide-location-note { display:block; margin-top:4px; color:#875c00; font-size:12px; line-height:1.35; }
-  #guideDock .guide-tags .baby-caution { background:#fff0f0; color:#c92a2a; }
-  #guideDock .guide-tags .baby-unknown { background:#f1f3f5; color:var(--muted); }
-  #guideDock .hotel-guide-note { line-height:1.5; }
-  #guideDock .guide-group-title { position:relative; }
-  #guideDock .guide-track { scrollbar-gutter: stable; }
   .cp[data-k="카페"] { border-color:#0c8599; }
   .cp[data-k="쇼핑"] { border-color:#7950f2; }
   .cp-label.cafe { color:#0c8599; }
@@ -1167,73 +1051,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
     #guideDock { left:6px !important; right:6px !important; bottom:6px !important; z-index:1105 !important; }
     #guideDock.open { height:var(--guide-height, min(42vh, 360px)) !important; max-height:calc(100vh - 16px) !important; }
     #guideDock .dock-head { min-height:40px; }
-    #guideDock .guide-card { flex-basis:min(86vw, 390px) !important; }
-    #guideDock .guide-thumb { flex-basis:96px; width:96px; height:72px; }
-    #guideDock .guide-toolbar small { flex-basis:100%; margin-left:0; }
-    #guideDock .guide-toolbar > span, #guideDock .guide-toolbar i, #guideDock .guide-toolbar small:not(.hot), #guideDock .journey-stage-nav small { display:none; } /* 휴대폰: 한 줄로 줄여 장소가 먼저 보이게 */
     #planReopen { top:10px; right:10px; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    #guideDock .guide-card { transition:none; }
-  }
 </style>
 
 
-<style id="threeStepTravelUX">
-  #guideDock .journey-stage-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 10px;padding:4px 0;position:sticky;top:0;z-index:7;background:rgba(255,255,255,.98)}
-  #guideDock .journey-stage-nav button{display:flex;align-items:center;gap:9px;min-width:0;padding:9px 12px;border:1px solid #dee2e6;border-radius:10px;background:#fff;color:#343a40;text-align:left;cursor:pointer;font:inherit}
-  #guideDock .journey-stage-nav button.active{border-color:#e5a2bb;background:#fff3f7;box-shadow:inset 0 0 0 1px #f4c2d4;color:#9c1d4d}
-  #guideDock .stage-number{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:#f1f3f5;color:#495057;font-size:13px;font-weight:800}
-  #guideDock .journey-stage-nav button.active .stage-number{background:#c2255c;color:#fff}
-  #guideDock .journey-stage-nav button span:last-child{display:flex;flex-direction:column;min-width:0}
-  #guideDock .journey-stage-nav b{font-size:12px;white-space:nowrap}
-  #guideDock .journey-stage-nav small{margin-top:2px;color:var(--muted);font-size:12px;white-space:normal}
-  #guideDock .journey-stage-pane[hidden]{display:none!important}
-  #guideDock .stage-intro{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 0 10px;padding:8px 10px;border-left:3px solid #c2255c;border-radius:5px;background:#f8f9fa;color:#343a40}
-  #guideDock .stage-intro b{font-size:12px}
-  #guideDock .stage-intro span{font-size:12px;color:var(--muted)}
-  #guideDock .route-stage{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr));gap:10px;align-items:start}
-  #guideDock .route-day{min-width:0;border:1px solid #e9ecef;border-radius:10px;background:#fff;overflow:hidden}
-  #guideDock .route-day>header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;background:#f8f9fa}
-  #guideDock .route-day>header>div{display:flex;align-items:center;gap:8px;min-width:0}
-  #guideDock .route-day-tag{padding:3px 7px;border-radius:6px;color:white;font-size:12px;font-weight:800;white-space:nowrap}
-  #guideDock .route-day>header b{font-size:12px}
-  #guideDock .route-day-count{font-size:12px;color:var(--muted);white-space:nowrap}
-  #guideDock .route-air{padding:8px 12px;background:#fff9db;color:#7c5b00;font-size:12px;border-bottom:1px solid #f1e6b5}
-  #guideDock .route-day ol{list-style:none;margin:0;padding:4px 12px}
-  #guideDock .route-row{display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-bottom:1px solid #f1f3f5}
-  #guideDock .route-row:last-child{border-bottom:0}
-  #guideDock .route-empty{padding:14px 4px;color:var(--muted);font-size:12px;list-style:none}
-  #guideDock .route-row time{flex:0 0 42px;color:#c2255c;font-size:12px;font-weight:800;padding-top:1px}
-  #guideDock .route-row-main{flex:1;min-width:0}
-  #guideDock .route-row-title{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px}
-  #guideDock .route-kind{padding:2px 5px;border-radius:5px;background:#edf2ff;color:#364fc7;font-size:12px;font-weight:800}
-  #guideDock .route-row.is-move .route-kind{background:#e9ecef;color:#495057}
-  #guideDock .route-row-main p{margin:3px 0 0;color:var(--muted);font-size:12px;line-height:1.45}
-  #guideDock .route-row>a{flex:0 0 auto;color:#1971c2;font-size:12px;text-decoration:none;white-space:nowrap}
-  #guideDock .route-day footer{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:8px 12px;border-top:1px solid #f1f3f5;background:#fcfcfd}
-  #guideDock .route-map-btn,#guideDock .route-day-btn{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:5px 9px;border:1px solid #dee2e6;border-radius:7px;background:white;color:#1864ab;font-size:12px;font-weight:700;text-decoration:none;cursor:pointer}
-  #guideDock .route-day-btn{color:#495057}
-  #guideDock .route-tip{margin:0;padding:0 12px 10px;color:var(--muted);font-size:12px}
-  #guideDock .field-filter-bar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
-  #guideDock .field-filter-bar button{min-height:31px;padding:5px 10px;border:1px solid #dee2e6;border-radius:18px;background:#fff;color:#495057;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
-  #guideDock .field-filter-bar button.active{border-color:#e5a2bb;background:#fff3f7;color:#9c1d4d}
-  #guideDock .field-choice-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:8px;align-items:start}
-  #guideDock .field-choice-item{min-width:0;padding:0 9px;border:1px solid #e9ecef;border-radius:9px;background:#fff}
-  #guideDock .field-choice-item[hidden]{display:none!important}
-  #guideDock .field-choice-item .guide-card{border:0;padding:9px 0}
-  #guideDock .field-no-results{padding:18px;text-align:center;color:var(--muted);font-size:12px}
-  #guideDock .field-no-results[hidden]{display:none!important}
-  @media(max-width:700px){
-    #guideDock .journey-stage-nav{gap:5px}
-    #guideDock .journey-stage-nav button{padding:8px 6px;gap:5px}
-    #guideDock .journey-stage-nav b{font-size:12px}
-    #guideDock .journey-stage-nav small{font-size:12px}
-    #guideDock .stage-number{flex-basis:24px;width:24px;height:24px;font-size:12px}
-    #guideDock .route-stage{grid-template-columns:minmax(0,1fr)}
-    #guideDock .route-day-count{white-space:normal;text-align:right}
-  }
-</style>
+
 
 <style id="destinationSelectionLayout">
   /* 여행지 선택: 왼쪽 목록(고르면 옆에 상세), 오른쪽 지도. 분홍은 '지금 고른 것'에만 쓰고 나머지는 회색 */
@@ -1477,25 +1300,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
   /* 최종 보정: 관광지와 식당을 데스크톱에서 좌우 2열로 배치해 한 화면에 한 줄씩 표시 */
   @media (min-width: 900px) {
     #guideDock.open { height: min(30vh, 270px); min-height: 220px; }
-    #guideDock .guide-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      align-items: start;
-      gap: 10px;
-    }
-    #guideDock .guide-group { min-width: 0; }
-    #guideDock .guide-track {
-      min-width: 0;
-      overflow-x: auto;
-      overflow-y: visible;
-      padding-bottom: 8px;
-    }
-    #guideDock .guide-card { flex: 0 0 min(390px, 92%); }
   }
   @media (max-width: 899px) {
     #guideDock.open { height: min(42vh, 360px); min-height: 210px; }
     #guideDock .dock-content { overflow-y: auto !important; }
-    #guideDock .guide-list { display: flex; flex-direction: column; }
   }
 </style>
 <div id="plan">
@@ -1536,8 +1344,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </div>
 <button id="planReopen" type="button" onclick="togglePlanPanel(true)">일정 열기 ☰</button>
 <div id="guideDock" class="empty">
-  <div class="dock-resize" id="guideResize" title="드래그하여 가이드 높이 조절" aria-label="가이드 높이 조절"></div>
-  <div class="dock-head" onclick="toggleGuideDock()"><div><strong>여행 실행 가이드</strong> <small id="guideDockCount">갈 곳 선택 · 이동 확인 · 현장 선택</small></div><button class="dock-toggle" id="guideDockBtn" type="button">펼치기 ⌃</button></div>
+  <div class="dock-resize" id="guideResize" title="위아래로 끌어 크기 조절" aria-label="근처 갈 만한 곳 크기 조절"></div>
+  <div class="dock-head" onclick="toggleGuideDock()"><div><strong>근처 갈 만한 곳</strong> <small id="guideDockCount"></small></div><button class="dock-toggle" id="guideDockBtn" type="button">펼치기 ⌃</button></div>
   <div class="dock-content" id="guideDockContent"></div>
 </div>
 <div id="map"></div>
@@ -3283,72 +3091,17 @@ planBody.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.ma
 const shortName = place => place.replace(/^(?:(?:택시로|송영 차로)\s+|(?:신칸센|게이큐선|에어라이너 버스|특급 구로시오|JR 간사이공항선|라피트|난카이 특급 라피트|체크아웃|특급 오도리코|고속버스|리무진 버스|긴테쓰 특급|유노야마선|뮤스카이)\s*→\s*)+/, '').split(/ \(| · | →/)[0];
 const DAY_COLORS = ['#c2255c', '#1971c2', '#2f9e44'];
 const guideEsc = s => String(s ?? '').replace(/[&<>\"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));
-function guideStorageKey(kind, name) { return `${cur}|${kind}|${name}`; }
+const guideKey = name => `${cur}|${name}`;
 const GUIDE_STORAGE_KEY = 'jpTravelGuideUX:v1';
-let guideState = { favorites: [], visited: [] };
+let guideState = { favorites: [] };
 let guideViewFilter = 'all';
-let guideStage = 'choose'; // choose: 갈 곳 고르기, route: 이동 확인, field: 현장 선택
-let fieldChoiceFilter = 'all';
 try {
   const saved = JSON.parse(localStorage.getItem(GUIDE_STORAGE_KEY) || '{}');
-  guideState = { favorites: Array.isArray(saved.favorites) ? saved.favorites : [], visited: Array.isArray(saved.visited) ? saved.visited : [] };
+  if (Array.isArray(saved.favorites)) guideState.favorites = saved.favorites.map(k => k.replace(/\|[^|]+\|/, '|')); // 예전 저장은 '지역|종류|이름'
 } catch (_) { /* file:// 브라우저에서 저장소가 차단되면 현재 탭 안에서만 유지 */ }
 function saveGuideState() {
   try { localStorage.setItem(GUIDE_STORAGE_KEY, JSON.stringify(guideState)); }
   catch (_) { /* 저장소 제한 환경에서는 메모리 상태로 계속 동작 */ }
-}
-function babyStatus(baby='', desc='') {
-  const text = `${baby} ${desc}`;
-  const caution = /(?:아기|유아|베이비|유모차|수유실|기저귀|이유식).{0,24}(?:확인\s*필요|확인\s*못|확인\s*안)|이용\s*불가|유모차.{0,8}(?:불가|어렵|힘들)|급경사|비포장|돌길|아기띠|혼잡|좁은\s*(?:공간|매장)/i.test(text) || /계단.{0,18}(?:아기띠|유모차)/i.test(text);
-  const strollerMention = /유모차.{0,8}(?:가능|이용|진입)|유모차를?\s*(?:실은|끌고)|평지.{0,8}유모차/i.test(text);
-  const stroller = strollerMention && !/유모차.{0,12}(?:확인\s*필요|미확인|불가|어렵|힘들)/i.test(text);
-  const nursingMention = /수유실|授乳室/i.test(text);
-  const nursing = nursingMention && !/수유실.{0,20}(?:확인\s*필요|미확인|확인\s*중)/i.test(text);
-  const diaperMention = /기저귀.{0,8}(?:교환|교체)|교환대|おむつ交換/i.test(text);
-  const diaper = diaperMention && !/(?:기저귀|교환대).{0,20}(?:확인\s*필요|미확인|확인\s*중)/i.test(text);
-  const babyFacility = /아기\s*의자|유아용\s*의자|아기\s*침대|베이비룸|베드가드|아기\s*욕조|이유식|아기\s*플랜|베이비\s*플랜|웰컴\s*베이비|미키하우스\s*룸|아기\s*동반\s*전용/i.test(text);
-  const positive = nursing || diaper || stroller || babyFacility;
-  return { caution, stroller, nursing, diaper, babyFacility, positive: positive && !caution };
-}
-function guideTags({scheduled=false, baby='', desc='', kind=''}) {
-  const text = `${baby} ${desc}`;
-  const rain = /실내|박물관|미술관|수족관|뮤지엄|전망대|쇼핑몰|아케이드|지붕\s*있는|온실|우천|비 오|비가/.test(text);
-  const bs = babyStatus(baby, desc);
-  const infantTag = bs.caution ? '<span class="baby-caution">아기 동반 조건 확인</span>'
-    : bs.positive ? '<span class="baby">유아 편의 정보 기재</span>'
-    : '<span class="baby-unknown">아기 편의 정보 미확인</span>';
-  const babyExtras = `${bs.nursing ? '<span class="baby">수유실</span>' : ''}${bs.diaper ? '<span class="baby">기저귀 교환</span>' : ''}${bs.stroller ? '<span class="baby">유모차 관련 정보</span>' : ''}`;
-  return `<div class="guide-tags">${scheduled ? '<span class="scheduled">일정 포함</span>' : `<span>${`추천 ${kind || '관광'}`}</span>`}${infantTag}${babyExtras}${rain ? '<span class="rain">우천 시 대안</span>' : ''}</div>`;
-}
-function guidePrice(kind, name, desc='') {
-  const text = `${name} ${desc}`;
-  const exact = text.match(/(?:¥|￥)\s*[0-9,]+(?:\s*[~〜～–-]\s*[0-9,]+)?|[0-9,]+\s*[~〜～–-]\s*[0-9,]+\s*(?:엔|円)(?:대)?|[0-9,]+\s*(?:엔|円)/);
-  const amountLooksEstimated = /약\s*[¥￥0-9]|대략|예산|예상|추정|엔대/.test(text);
-  if (exact && kind === '숙소') return amountLooksEstimated
-    ? `숙소 계획용 추정 ${exact[0]} (전체 숙박료·아기 추가요금 별도 확인)`
-    : `숙소 설명 기재 금액 ${exact[0]} (아기 추가요금·전체 숙박료 별도 확인)`;
-  if (exact) return amountLooksEstimated
-    ? `계획용 추정 ${exact[0]} (현지 가격 재확인)`
-    : `설명 기재 금액 ${exact[0]} (현지 가격 재확인)`;
-  if (kind === '숙소') return '요금은 여행지 비교·비용 탭에서 확인';
-  if (kind === '카페') return '예산용 추정 · 1인 500~1,500엔';
-  if (kind === '쇼핑') return '구매 품목·수량에 따라 상이';
-  if (kind === '식당') {
-    if (/스테이크|고베규|코스|가이세키|철판|호텔|노포|장어|게 요리/.test(text)) return '예산용 추정 · 1인 2,500~6,000엔';
-    if (/라멘|푸딩|만두|멘치|포장|간식|죽|빵집|소프트크림/.test(text)) return '예산용 추정 · 1인 700~1,800엔';
-    return '예산용 추정 · 1인 1,000~3,000엔';
-  }
-  if (/동물원|수족관|테마파크|월드|놀이공원|전망대|로프웨이|케이블카/.test(text)) return '예산용 추정 · 1인 1,000~3,000엔';
-  if (/상설 전시 무료|무료 입장|입장료 무료/.test(text)) return '입장 무료 (설명 기재 정보)';
-  if (/박물관|미술관|타워|전시/.test(text)) return '예산용 추정 · 1인 500~1,500엔';
-  if (/시장|상점가|공원|신사|해변|산책|거리/.test(text)) return '예산용 추정 · 무료~1,000엔';
-  return '예산용 추정 · 무료~1,500엔';
-}
-function guideActionButtons(kind, name) {
-  const key = encodeURIComponent(guideStorageKey(kind, name));
-  const fav = guideState.favorites.includes(decodeURIComponent(key));
-  const visit = guideState.visited.includes(decodeURIComponent(key));
-  return `<div class="guide-actions"><button type="button" class="guide-action-btn ${fav?'selected':''}" data-guide-action="favorite" data-guide-key="${key}" aria-pressed="${fav}">${fav?'★ 저장됨':'☆ 저장'}</button><button type="button" class="guide-action-btn ${visit?'visited':''}" data-guide-action="visited" data-guide-key="${key}" aria-pressed="${visit}">${visit?'✓ 방문 완료':'□ 방문 완료'}</button></div>`;
 }
 // 관광지 탐색 자료(TOUR)에서 확인된 아기 편의를 가이드에도 같이 씀
 const tourOf = (name, jp) => (TOUR[cur] || []).find(t => t.name === name || t.jp === jp || t.name.replace(/\s/g,'') === String(name).replace(/\s/g,''));
@@ -3356,124 +3109,33 @@ function tourBaby(name, jp) {
   const t = tourOf(name, jp), yes = s => s[0] === 'y' || s[0] === 'p';
   return t ? [yes(t.stroller) && ['유모차 가능', t.stroller[1]], yes(t.nursing) && ['수유실 있음', t.nursing[1]], yes(t.diaper) && ['기저귀 교환대 있음', t.diaper[1]]].filter(Boolean).map(([a, b]) => !b ? a : b.includes(a.slice(0, 3)) ? b : `${a}(${b})`).join(' · ') : '';
 }
-function guideCard({kind,name,jp,desc='',baby='',scheduled=false,lat,lng,rough=false}) {
-  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(jp || name)}`;
-  const photoUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(jp || name)}`;
-  const tourInfo = kind !== '식당' ? tourOf(name, jp) : null;
-  const thumb = tourInfo?.img ? `<img class="guide-thumb" src="${pic(tourInfo.img)}" loading="lazy" alt="${guideEsc(name)} 사진" onerror="this.style.display='none'">` : '';
-  const key = guideStorageKey(kind, name);
-  const fav = guideState.favorites.includes(key), visit = guideState.visited.includes(key);
-  return `<article class="guide-card ${fav?'is-favorite':''} ${visit?'is-visited':''}" data-guide-key="${encodeURIComponent(key)}" data-guide-kind="${guideEsc(kind)}"><div class="guide-card-row">${thumb}<div class="guide-content"><div class="guide-name">${ICON[kind] || ''} ${guideEsc(name)}</div>${desc ? `<span class="guide-desc">${guideEsc(desc)}</span>` : ''}<span class="guide-price">${guideEsc(guidePrice(kind,name,desc))}</span>${baby ? `<span class="guide-desc">${guideEsc(baby)}</span>` : ''}${rough ? '<span class="guide-location-note">지도 핀은 지역 참고 위치 · 장소명으로 정확한 위치 확인</span>' : ''}${guideTags({scheduled,baby,desc,kind})}<div class="guide-links"><a href="${mapUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">지도에서 위치 보기 ↗</a><a href="${photoUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">사진 보기 ↗</a></div>${guideActionButtons(kind,name)}</div></div></article>`;
+// 근처 갈 만한 곳: 추천 장소(SUBS) 중 3일 일정에 없는 곳. io = 실내·야외(관광지 탐색 자료, 없으면 설명에 실내라고 적힌 것만)
+function nearby() {
+  const flat = name => name.replace(/\s/g, '');
+  const seen = new Set(plans[cur].slice(0, 3).flatMap(d => d.items.map(([, raw]) => flat(shortName(raw.split('|').pop())))));
+  const list = [];
+  for (let [kind, name, jp, , , , desc = '', baby] of SUBS[cur] || []) {
+    if (seen.has(flat(name))) continue;
+    seen.add(flat(name));
+    if (kind === '식당' && /카페|찻집|커피|베이커리|빵집|푸딩|스위트하우스/.test(name + desc)) kind = '카페';
+    if (kind === '관광' && /쇼핑|아울렛|상점가|시장|백화점/.test(name)) kind = '쇼핑';
+    const tour = kind === '식당' ? null : tourOf(name, jp);
+    const io = tour?.io || (/실내|박물관|미술관|수족관|뮤지엄|쇼핑몰|아케이드|지붕\s*있는/.test(name + desc) ? 'in' : '');
+    list.push({ kind, name, jp, desc, baby: baby || tourBaby(name, jp), io, img: tour?.img });
+  }
+  const order = ['관광', '식당', '카페', '쇼핑'];
+  return list.sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
 }
-function guideHotelCard(raw, badge) {
-  const parts = String(raw).split(' · ');
-  const name = parts.shift() || '추천 숙소';
-  const desc = parts.join(' · ');
-  const query = `${name} ${cur}`;
-  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
-  const photoUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(query)}`;
-  const bs = babyStatus('', desc);
-  const babyBadge = /(?:아기|유아|베이비|수유|기저귀|유모차|침대|이유식).{0,24}확인\s*필요|운영은 확인/.test(desc) || !bs.positive ? '아기 편의 세부사항 확인 필요' : '아기 편의 정보 기재 · 예약 시 재확인';
-  const key = guideStorageKey('숙소', name), fav=guideState.favorites.includes(key), visit=guideState.visited.includes(key);
-  return `<article class="guide-card hotel-card ${fav?'is-favorite':''} ${visit?'is-visited':''}" data-guide-key="${encodeURIComponent(key)}" data-guide-kind="숙소"><div class="guide-card-row"><div class="hotel-thumb" aria-hidden="true">${ICON.숙소}</div><div class="guide-content"><div class="guide-name">${guideEsc(name)}</div>${desc ? `<span class="guide-desc">${guideEsc(desc)}</span>` : ''}<span class="guide-price">${guideEsc(guidePrice('숙소',name,desc))}</span><div class="guide-tags"><span class="hotel-badge">${badge}</span><span class="${bs.positive?'baby':'baby-unknown'}">${babyBadge}</span></div><div class="guide-links"><a href="${mapUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">지도에서 위치 보기 ↗</a><a href="${photoUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">사진 보기 ↗</a></div>${guideActionButtons('숙소',name)}</div></div></article>`;
-}
-function classifyHotelCandidates(rawHotels) {
-  const rows = rawHotels.map(raw => ({raw, text:String(raw), name:String(raw).split(' · ')[0]}));
-  const used = new Set(), result = [];
-  const take = (label, predicate, score) => {
-    const candidates = rows.filter(x => !used.has(x.raw) && predicate(x));
-    candidates.sort((a,b) => score(b) - score(a));
-    if (candidates.length) { const chosen = candidates[0]; used.add(chosen.raw); result.push({label, raw:chosen.raw}); }
+const GUIDE_FILTERS = { all: ['전체', () => true], rain: ['비 올 때', x => x.io === 'in' || x.io === 'mix'], food: ['식당·카페', x => x.kind === '식당' || x.kind === '카페'], shop: ['쇼핑', x => x.kind === '쇼핑'] };
+function renderGuide(list) {
+  const card = x => {
+    const q = encodeURIComponent(x.jp || x.name), tags = Object.keys(GUIDE_FILTERS).filter(f => GUIDE_FILTERS[f][1](x)).join(' ');
+    return `<article class="guide-card" data-guide-key="${guideEsc(guideKey(x.name))}" data-tags="${tags}">${x.img ? `<img class="guide-thumb" src="${pic(x.img)}" loading="lazy" alt="" onerror="this.remove()">` : ''}<div class="guide-content"><div class="guide-name">${ICON[x.kind]} ${guideEsc(x.name)}${tags.includes('rain') ? `<span class="guide-io">${IO[x.io]}</span>` : ''}</div>`
+      + `<p>${guideEsc(x.desc)}</p>${x.baby ? `<p><b>참고</b> ${guideEsc(x.baby)}</p>` : ''}<div class="guide-actions"><button type="button" class="guide-action-btn" data-guide-save></button><a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">지도 ↗</a><a href="https://www.google.com/search?tbm=isch&q=${q}" target="_blank" rel="noopener">사진 ↗</a></div></div></article>`;
   };
-  // 아기 플랜 이름만으로 선정하지 않고 침대·베이비룸·이유식 등 구체 편의가 적힌 숙소를 우선
-  take('최우선 추천', x => /아기\s*침대|베이비룸|베드가드|아기\s*욕조|이유식|기저귀|웰컴\s*베이비|미키하우스\s*룸|아기\s*동반\s*전용\s*객실|베이비\s*플랜|아기.{0,10}(?:플랜|특전)|키즈룸|키즈\s*코너|아기\s*용품.{0,10}대여/.test(x.text) && !/운영은 확인 필요|아기 용품.*확인 필요/.test(x.text), x =>
-    (x.text.match(/아기\s*침대|베이비룸|베드가드|아기\s*욕조|이유식|기저귀|웰컴\s*베이비|미키하우스\s*룸|전용\s*객실|베이비\s*플랜|아기.{0,10}(?:플랜|특전)|키즈룸|키즈\s*코너|아기\s*용품.{0,10}대여/gi)||[]).length * 3);
-  // 일반 온천 호텔이 아니라 객실 탕·전세탕·객실 식사 등 료칸 경험이 명시된 곳
-  take('료칸·객실 온천 추천', x => /료칸|旅館|객실\s*노천탕|전용\s*온천|전세탕|가족탕|객실\s*식사|개별실\s*식사/.test(x.text), x =>
-    (x.text.match(/료칸|객실\s*노천탕|전용\s*온천|전세탕|가족탕|객실\s*식사|개별실\s*식사/gi)||[]).length * 2);
-  // 이동·가격 이점이 구체적으로 기재된 후보만. 근거가 없으면 후보 없음으로 둠.
-  take('가성비·접근성 추천', x => /역.{0,12}(?:도보|바로|직결)|(?:도보|걸어서).{0,12}역|공항.{0,12}(?:분|가까)|셔틀|송영|0세.{0,10}무료|미취학.{0,10}무료|2세.{0,10}무료|저렴한\s*편/.test(x.text), x =>
-    (x.text.match(/역.{0,12}(?:도보|바로|직결)|(?:도보|걸어서).{0,12}역|공항.{0,12}(?:분|가까)|셔틀|송영|0세.{0,10}무료|미취학.{0,10}무료|2세.{0,10}무료|저렴한\s*편/gi)||[]).length * 2);
-  return result;
-}
-function renderGuide(dayIndex) {
-  const isAll = dayIndex === 'all' || dayIndex === 3;
-  const dayRows = isAll ? (plans[cur] || []).slice(0,3).map((d,k)=>({day:d,index:k})) : (plans[cur]?.[dayIndex] ? [{day:plans[cur][dayIndex],index:dayIndex}] : []);
-  if (!dayRows.length) return '';
-  const scheduledSights=[], scheduledFoods=[], recommendedSights=[], recommendedFoods=[], scheduledCafes=[], cafes=[], scheduledShopping=[], shopping=[], seen=new Set();
-  for (const {day,index} of dayRows) for (const [time,raw,memo,lat,lng] of day.items) {
-    const [rawKind,place] = raw.includes('|') ? raw.split('|') : ['',raw];
-    if (!['관광','식사','카페','쇼핑'].includes(rawKind)) continue;
-    const name=shortName(place), key=name.replace(/\s/g,''); if(seen.has(key)) continue; seen.add(key);
-    const about=ABOUT[name];
-    const kind=rawKind==='식사'?'식당':rawKind;
-    const item={kind,name,jp:about?.[0]||name,desc:about?.[1]||memo||'',baby:tourBaby(name,about?.[0]),scheduled:true,lat,lng};
-    if(kind==='식당') scheduledFoods.push(item); else if(kind==='카페') scheduledCafes.push(item); else if(kind==='쇼핑') scheduledShopping.push(item); else scheduledSights.push(item);
-  }
-  for (const x of (SUBS[cur]||[])) {
-    const [kind,name,jp,lat,lng,kr,desc,baby,rough]=x; const key=name.replace(/\s/g,''); if(seen.has(key)) continue;
-    const text=`${name} ${desc||''}`;
-    if (kind === '카페' || /카페|찻집|커피|커피숍|베이커리|빵집|푸딩|스위트하우스|테라스 카페/.test(text)) { cafes.push({kind:'카페',name,jp,lat,lng,desc,baby:baby||tourBaby(name,jp),scheduled:false,rough:!!rough}); seen.add(key); continue; }
-    if (kind === '쇼핑' || /쇼핑|아울렛|상점가|시장|몰|백화점|매장|상점|기념품/.test(text)) { shopping.push({kind:'쇼핑',name,jp,lat,lng,desc,baby:baby||tourBaby(name,jp),scheduled:false,rough:!!rough}); seen.add(key); continue; }
-    const item={kind:kind==='식당'?'식당':'관광',name,jp,lat,lng,desc,baby:baby||tourBaby(name,jp),scheduled:false,rough:!!rough};
-    (kind==='식당'?recommendedFoods:recommendedSights).push(item); seen.add(key);
-  }
-  const group=(title,list,recommended=false)=>`<div class="guide-group"><div class="guide-group-title${recommended?' recommended':''}">${title}<span class="count">${list.length}곳</span></div><div class="guide-track">${list.length?list.map(guideCard).join(''):`<div class="guide-empty">${recommended?'추가 추천 장소가 없습니다.':'등록된 장소가 없습니다.'}</div>`}</div></div>`;
-  const section=(title,icon,scheduled,recommended)=>`<details><summary><span>${icon} ${title}</span><small>${scheduled.length+recommended.length}곳</small></summary><div class="guide-list">${group('내 일정에 포함된 장소',scheduled)}${group('＋ 추가 추천 장소',recommended,true)}</div></details>`;
-  const simpleSection=(title,icon,scheduled,recommended)=>`<details><summary><span>${icon} ${title}</span><small>${scheduled.length+recommended.length}곳</small></summary><div class="guide-list">${group('내 일정에 포함된 장소',scheduled)}${group('＋ 추가 추천 장소',recommended,true)}</div></details>`;
-  const hotels=classifyHotelCandidates(INFO[cur]?.hotels||[]);
-  const hotelGroups=[['최우선 추천','유아용 침대·베이비룸·이유식 등 구체 편의가 적힌 숙소',hotels.find(x=>x.label==='최우선 추천')],['료칸·객실 온천 추천','객실탕·전세탕·객실 식사 등 료칸 경험이 적힌 숙소',hotels.find(x=>x.label==='료칸·객실 온천 추천')],['가성비·접근성 추천','역 접근·송영·무료 아동 숙박 등 명시된 이점 중심',hotels.find(x=>x.label==='가성비·접근성 추천')]];
-  const hotelSection=`<details><summary><span>${ICON.숙소} 추천 숙소</span><small>${hotels.length}곳 · 유형별</small></summary><div class="guide-list"><div class="hotel-guide-note">${isAll?'전체 일정 기준으로 선택한 여행지의 숙소 후보를 모았습니다. 아래는':'현재 여행지에 등록된 숙소 후보'} 중 등록 정보에 명시된 아기 편의·객실 온천·접근성으로 분류했습니다. 후보가 없으면 비워 둡니다.</div>${hotelGroups.map(([title,hint,item])=>`<div class="guide-group"><div class="guide-group-title recommended">${title}<span class="count">${item?'1곳':'후보 없음'}</span></div><div class="hotel-group-hint">${hint}</div><div class="guide-track">${item?guideHotelCard(item.raw,item.label):'<div class="guide-empty">현재 등록된 후보 중 이 유형에 해당하는 숙소가 없습니다.</div>'}</div></div>`).join('')}</div></details>`;
-
-  // 현장 선택용 통합 장소 모음: 현재 화면의 일정/추천 정보만 재사용하고 미확인 정보를 추천으로 단정하지 않는다.
-  const ordinaryItems=[...scheduledSights,...recommendedSights,...scheduledFoods,...recommendedFoods,...scheduledCafes,...cafes,...scheduledShopping,...shopping];
-  const fieldCards=ordinaryItems.map(item=>{
-    const bs=babyStatus(item.baby||'',item.desc||'');
-    const indoor=/실내|박물관|미술관|수족관|뮤지엄|전망대|쇼핑몰|아케이드|지붕\s*있는|온실|우천|비 오|비가/.test(`${item.name} ${item.desc||''}`);
-    const key=guideStorageKey(item.kind,item.name);
-    return `<div class="field-choice-item" data-field-kind="${guideEsc(item.kind)}" data-field-baby="${bs.positive?'yes':bs.caution?'caution':'unknown'}" data-field-indoor="${indoor?'yes':'no'}" data-field-key="${encodeURIComponent(key)}">${guideCard(item)}</div>`;
-  }).join('');
-  const fieldHotelCards=hotelGroups.filter(x=>x[2]).map(([title,,item])=>{
-    const parts=String(item.raw).split(' · '), name=parts.shift()||'추천 숙소', desc=parts.join(' · '), bs=babyStatus('',desc), key=guideStorageKey('숙소',name);
-    return `<div class="field-choice-item" data-field-kind="숙소" data-field-baby="${bs.positive?'yes':bs.caution?'caution':'unknown'}" data-field-indoor="yes" data-field-key="${encodeURIComponent(key)}">${guideHotelCard(item.raw,item.label)}</div>`;
-  }).join('');
-
-  // 이동 확인은 위쪽 일정표와 역할을 분리해, 실제 이동이 필요한 구간만 요약한다.
-  // 관광·식사·숙소 등 전체 일정은 상단 일정표에서 확인하고, 이 영역에서는 교통수단·이동 메모·경로만 본다.
-  const routeStage=dayRows.map(({day,index})=>{
-    const color=DAY_COLORS[index]||DAY_COLORS[0];
-    const moveRows=day.items.filter(([time,raw,memo])=>{
-      const [kind,place]=raw.includes('|')?raw.split('|'):['',raw];
-      return kind==='이동' || /환승|택시로|버스로|전철로|열차로|신칸센|리무진|도보 이동|도보로|공항.*도착|출발.*공항/i.test(`${place} ${memo||''}`);
-    });
-    const entries=moveRows.map(([time,raw,memo,lat,lng])=>{
-      const [kind,place]=raw.includes('|')?raw.split('|'):['이동',raw];
-      const coord=Number.isFinite(lat)&&Number.isFinite(lng)?`${lat},${lng}`:'';
-      const mapLink=coord?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(coord)}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`;
-      const mode=/택시/i.test(`${place} ${memo||''}`)?'택시':/신칸센|열차|전철|게이큐|라피트|특급|기차/i.test(`${place} ${memo||''}`)?'철도':/버스|리무진/i.test(`${place} ${memo||''}`)?'버스':/도보|걸어서/i.test(`${place} ${memo||''}`)?'도보':'이동';
-      return `<li class="route-row is-move"><time>${guideEsc(time||'')}</time><div class="route-row-main"><div class="route-row-title"><span class="route-kind">${mode}</span><b>${guideEsc(place)}</b></div>${memo?`<p>${guideEsc(memo)}</p>`:''}</div><a href="${mapLink}" target="_blank" rel="noopener">위치 ↗</a></li>`;
-    }).join('');
-    const points=moveRows.filter(x=>Number.isFinite(x[3])&&Number.isFinite(x[4])).map(x=>`${x[3]},${x[4]}`).filter((v,i,a)=>i===0||v!==a[i-1]);
-    let routeUrl='';
-    if(points.length>=2){const waypoints=points.slice(1,-1).slice(0,7);routeUrl=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(points[0])}&destination=${encodeURIComponent(points[points.length-1])}${waypoints.length?'&waypoints='+encodeURIComponent(waypoints.join('|')):''}&travelmode=transit`;}
-    else if(points.length===1) routeUrl=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(points[0])}`;
-    const stopCount=points.length;
-    return `<article class="route-day"><header><div><span class="route-day-tag" style="background:${color}">${index+1}일차</span><b>${guideEsc(splitDur(day.title)[0])}</b></div><span class="route-day-count">이동 구간 ${moveRows.length}개 · 지도 좌표 ${stopCount}곳</span></header>${day.air?`<div class="route-air">주요 이동: ${guideEsc(day.air)}</div>`:''}<ol>${entries||'<li class="route-empty">별도로 등록된 이동 구간이 없습니다. 상단 일정표의 장소별 이동 메모를 확인해 주세요.</li>'}</ol><footer>${routeUrl?`<a class="route-map-btn" href="${routeUrl}" target="_blank" rel="noopener">이동 경로 지도에서 열기 ↗</a>`:''}<button type="button" class="route-day-btn" onclick="showDay(${index})">이 날짜를 지도에서 보기</button></footer>${day.tip?`<p class="route-tip">이동 참고: ${guideEsc(day.tip)}</p>`:''}</article>`;
-  }).join('');
-
-  const label=isAll?'전체 일정':`${dayIndex+1}일차`;
-  const active=(key)=>guideStage===key?' active':'';
-  return `<div class="guide"><h3 class="guide-title">여행 가이드 · ${label}</h3>
-    <div class="guide-toolbar"><span>장소 모아보기</span><button type="button" data-guide-filter="all" class="on">전체</button><button type="button" data-guide-filter="favorites">☆ 즐겨찾기 <b data-fav-count>0</b></button><button type="button" data-guide-filter="visited">✓ 방문 완료 <b data-visit-count>0</b></button><button type="button" data-guide-share><i>저장한 곳 </i>공유</button><small role="status">저장 정보는 이 브라우저에 보관</small></div>
-    <nav class="journey-stage-nav" aria-label="여행 단계">
-      <button type="button" data-guide-stage="choose" class="${active('choose')}" aria-pressed="${guideStage==='choose'}"><span class="stage-number">1</span><span><b>갈 곳 고르기</b><small>관광지·식당·카페·숙소</small></span></button>
-      <button type="button" data-guide-stage="route" class="${active('route')}" aria-pressed="${guideStage==='route'}"><span class="stage-number">2</span><span><b>이동 확인</b><small>이동 구간·교통수단·지도 경로</small></span></button>
-      <button type="button" data-guide-stage="field" class="${active('field')}" aria-pressed="${guideStage==='field'}"><span class="stage-number">3</span><span><b>현장 선택</b><small>날씨·아기 컨디션·대안</small></span></button>
-    </nav>
-    <section class="journey-stage-pane" data-stage-pane="choose" ${guideStage==='choose'?'':'hidden'}><div class="stage-intro"><b>① 어디를 갈지 결정해요.</b><span>일정에 들어간 장소와 추가 후보를 비교해 방문할 곳을 골라보세요.</span></div>${section('관광지 정보',ICON.관광,scheduledSights,recommendedSights)}${section('추천 식당',ICON.식당,scheduledFoods,recommendedFoods)}${simpleSection('추천 카페',ICON.카페,scheduledCafes,cafes)}${simpleSection('추천 쇼핑',ICON.쇼핑,scheduledShopping,shopping)}${hotelSection}</section>
-    <section class="journey-stage-pane" data-stage-pane="route" ${guideStage==='route'?'':'hidden'}><div class="stage-intro"><b>② 어떻게 이동할지 확인해요.</b><span>택시·철도·버스·도보 등 이동 구간만 모았어요. 운행 여부와 소요 시간은 출발 전에 다시 확인하세요.</span></div><div class="route-stage">${routeStage}</div></section>
-    <section class="journey-stage-pane" data-stage-pane="field" ${guideStage==='field'?'':'hidden'}><div class="stage-intro"><b>③ 현장에서 무엇을 선택할지 판단해요.</b><span>날씨와 아기 컨디션에 맞춰 대안을 빠르게 골라보세요. 편의 정보가 미확인인 장소는 추천 적합성을 단정하지 않아요.</span></div><div class="field-filter-bar"><button type="button" data-field-filter="all" class="${fieldChoiceFilter==='all'?'active':''}">전체 장소</button><button type="button" data-field-filter="baby" class="${fieldChoiceFilter==='baby'?'active':''}">유아 편의 정보 기재</button><button type="button" data-field-filter="caution" class="${fieldChoiceFilter==='caution'?'active':''}">확인 필요</button><button type="button" data-field-filter="indoor" class="${fieldChoiceFilter==='indoor'?'active':''}">실내·우천 대안</button><button type="button" data-field-filter="food" class="${fieldChoiceFilter==='food'?'active':''}">식사·카페</button><button type="button" data-field-filter="shopping" class="${fieldChoiceFilter==='shopping'?'active':''}">쇼핑</button><button type="button" data-field-filter="saved" class="${fieldChoiceFilter==='saved'?'active':''}">★ 저장한 장소</button></div><div class="field-choice-grid">${fieldCards}${fieldHotelCards}</div><div class="field-no-results" hidden>선택한 조건에 맞는 등록 장소가 없어. 다른 조건을 선택해 봐.</div></section>
-  </div>`;
+  const tabs = Object.entries(GUIDE_FILTERS).filter(([, [, ok]]) => list.some(ok)).map(([f, [label]]) => `<button type="button" data-guide-filter="${f}">${label}</button>`).join('');
+  return `<div class="guide-toolbar">${tabs}<button type="button" data-guide-filter="saved">☆ 저장 <b></b></button><button type="button" data-guide-share>저장한 곳 공유</button><small role="status"></small></div>`
+    + `<div class="guide-list">${list.map(card).join('')}</div><p class="guide-foot"></p>`;
 }
 // 공항·도쿄 환승역: 핀은 찍되 화면 맞춤에서는 빼서 여행지 시내 동선이 잘 보이게
 const FAR = [HND, SHINAGAWA, KIX1, TOKYO, CENTRAIR, NAGOYA, YOKKAICHI, SZ_MISHIMA, SH_HINENO, KOB_UKB, BEP_OIT, MYZ_KMI];
@@ -3611,90 +3273,30 @@ function toggleGuideDock() {
   requestAnimationFrame(syncPlanGuideSpacing);
   setTimeout(() => { map.invalidateSize(); fitPlan(); }, 220);
 }
-function applyGuideStage() {
-  const root=document.getElementById('guideDockContent');
-  if(!root) return;
-  root.querySelectorAll('[data-guide-stage]').forEach(btn=>{
-    const active=btn.dataset.guideStage===guideStage;
-    btn.classList.toggle('active',active); btn.setAttribute('aria-pressed',String(active));
-  });
-  root.querySelectorAll('[data-stage-pane]').forEach(pane=>pane.hidden=pane.dataset.stagePane!==guideStage);
-  const scroller=root.closest('.dock-content'); if(scroller) scroller.scrollTop=0;
-  if(guideStage==='field') applyFieldChoiceFilter();
-}
-function applyFieldChoiceFilter() {
-  const root=document.getElementById('guideDockContent');
-  if(!root) return;
-  const items=[...root.querySelectorAll('.field-choice-item')];
-  let visibleCount=0;
-  items.forEach(item=>{
-    const card=item.querySelector('.guide-card');
-    let key=''; try{key=decodeURIComponent(item.dataset.fieldKey||'');}catch(_){key=item.dataset.fieldKey||'';}
-    const matches={
-      all:true,
-      baby:item.dataset.fieldBaby==='yes',
-      caution:item.dataset.fieldBaby==='caution'||item.dataset.fieldBaby==='unknown',
-      indoor:item.dataset.fieldIndoor==='yes',
-      food:['식당','카페'].includes(item.dataset.fieldKind),
-      shopping:item.dataset.fieldKind==='쇼핑',
-      saved:guideState.favorites.includes(key)
-    }[fieldChoiceFilter] ?? true;
-    const show=matches && !(card && card.hidden);
-    item.hidden=!show;
-    if(show) visibleCount++;
-  });
-  root.querySelectorAll('[data-field-filter]').forEach(btn=>btn.classList.toggle('active',btn.dataset.fieldFilter===fieldChoiceFilter));
-  const empty=root.querySelector('.field-no-results'); if(empty) empty.hidden=visibleCount>0;
-}
-
 function applyGuideFilter() {
-  const root = document.getElementById('guideDockContent');
-  if (!root) return;
-  const cards = [...root.querySelectorAll('.guide-card[data-guide-key]')];
-  const countCards = [...root.querySelectorAll('[data-stage-pane="choose"] .guide-card[data-guide-key]')];
-  cards.forEach(card => {
-    let key = '';
-    try { key = decodeURIComponent(card.dataset.guideKey || ''); } catch (_) { key = card.dataset.guideKey || ''; }
-    const visible = guideViewFilter === 'all' || (guideViewFilter === 'favorites' ? guideState.favorites.includes(key) : guideState.visited.includes(key));
-    card.hidden = !visible;
-    card.classList.toggle('is-favorite', guideState.favorites.includes(key));
-    card.classList.toggle('is-visited', guideState.visited.includes(key));
-    const favBtn = card.querySelector('[data-guide-action="favorite"]');
-    const visitBtn = card.querySelector('[data-guide-action="visited"]');
-    if (favBtn) { const active=guideState.favorites.includes(key); favBtn.textContent=active?'★ 저장됨':'☆ 저장'; favBtn.classList.toggle('selected',active); favBtn.setAttribute('aria-pressed',String(active)); }
-    if (visitBtn) { const active=guideState.visited.includes(key); visitBtn.textContent=active?'✓ 방문 완료':'□ 방문 완료'; visitBtn.classList.toggle('visited',active); visitBtn.setAttribute('aria-pressed',String(active)); }
-  });
-  root.querySelectorAll('.guide-empty').forEach(el => { el.hidden = guideViewFilter !== 'all'; });
-  root.querySelectorAll('.guide-group').forEach(group => {
-    const hasCards = group.querySelector('.guide-card');
-    const hasVisible = !!group.querySelector('.guide-card:not([hidden])');
-    group.hidden = guideViewFilter !== 'all' && hasCards && !hasVisible;
-  });
-  root.querySelectorAll('.guide details').forEach(details => {
-    const groups = [...details.querySelectorAll('.guide-group')];
-    const cardsHere = [...details.querySelectorAll('.guide-card')];
-    const hasVisibleCard = cardsHere.some(card => !card.hidden);
-    details.hidden = guideViewFilter !== 'all' && (cardsHere.length === 0 || !hasVisibleCard);
-    if (guideViewFilter !== 'all' && hasVisibleCard) details.open = true;
-  });
-  root.querySelectorAll('[data-guide-filter]').forEach(btn => btn.classList.toggle('on', btn.dataset.guideFilter === guideViewFilter));
-  const currentFavoriteCount = countCards.filter(card => {
-    try { return guideState.favorites.includes(decodeURIComponent(card.dataset.guideKey || '')); } catch (_) { return false; }
-  }).length;
-  const currentVisitedCount = countCards.filter(card => {
-    try { return guideState.visited.includes(decodeURIComponent(card.dataset.guideKey || '')); } catch (_) { return false; }
-  }).length;
-  const favCount = root.querySelector('[data-fav-count]'); if (favCount) favCount.textContent = String(currentFavoriteCount);
-  const visitCount = root.querySelector('[data-visit-count]'); if (visitCount) visitCount.textContent = String(currentVisitedCount);
-  applyFieldChoiceFilter();
+  const root = document.getElementById('guideDockContent'), cards = [...root.querySelectorAll('.guide-card')];
+  if (!cards.length) return;
+  if (!root.querySelector(`[data-guide-filter="${guideViewFilter}"]`)) guideViewFilter = 'all'; // 이 여행지에 없는 종류
+  let saved = 0;
+  for (const card of cards) {
+    const fav = guideState.favorites.includes(card.dataset.guideKey), btn = card.querySelector('[data-guide-save]');
+    if (fav) saved++;
+    card.hidden = guideViewFilter === 'saved' ? !fav : !card.dataset.tags.split(' ').includes(guideViewFilter);
+    btn.textContent = fav ? '★ 저장됨' : '☆ 저장';
+    btn.classList.toggle('selected', fav);
+    btn.setAttribute('aria-pressed', fav);
+  }
+  root.querySelectorAll('[data-guide-filter]').forEach(b => { b.classList.toggle('on', b.dataset.guideFilter === guideViewFilter); b.setAttribute('aria-pressed', b.dataset.guideFilter === guideViewFilter); });
+  root.querySelector('[data-guide-filter="saved"] b').textContent = saved || '';
+  root.querySelector('[data-guide-share]').hidden = !saved || guideViewFilter !== 'saved';
+  root.querySelector('.guide-foot').textContent = guideViewFilter === 'saved' && !saved ? '마음에 드는 곳의 [☆ 저장]을 누르면 여기에 모입니다.' : '아기 편의가 안 적힌 곳은 아직 확인하지 못한 곳입니다. 영업일은 가기 전에 확인하세요.';
 }
 // 저장한 곳 공유: 지금 여행지의 ☆ 목록을 짧은 코드로 주소에 담고(#pick-atami-1a2b.3c4d), 받은 쪽은 자기 ☆ 목록에 더함
 const SHARE_URL = 'https://hyunsu-kor.github.io/japan-trip/';
 const codeOf = s => { let h = 5381; for (const c of s) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
-const guideNote = text => { const el = document.querySelector('#guideDockContent .guide-toolbar small'); el.textContent = text; el.classList.add('hot'); };
+const guideNote = text => { document.querySelector('#guideDockContent .guide-toolbar small').textContent = text; };
 async function sharePicks() {
-  const list = guideState.favorites.filter(k => k.startsWith(cur + '|'));
-  if (!list.length) return guideNote('먼저 마음에 드는 곳의 ☆ 저장을 눌러 주세요');
+  const list = nearby().map(x => guideKey(x.name)).filter(k => guideState.favorites.includes(k));
   const url = `${SHARE_URL}#pick-${cur}-${list.map(codeOf).join('.')}`;
   if (navigator.share && matchMedia('(pointer: coarse)').matches) { // 휴대폰: 카톡을 고를 수 있는 공유 창
     try { return await navigator.share({ title: `${shortOf(cur)} 저장한 곳 ${list.length}곳`, url }); } catch (e) { if (e.name === 'AbortError') return; }
@@ -3704,14 +3306,13 @@ async function sharePicks() {
 }
 function takePicks(k, codes) {
   cur = document.getElementById('planSel').value = k;
-  const keys = ['all', 0, 1, 2].flatMap(d => [...renderGuide(d).matchAll(/data-guide-key="([^"]+)"/g)].map(m => decodeURIComponent(m[1])));
-  const got = [...new Set(keys)].filter(x => codes.includes(codeOf(x)));
+  const got = nearby().map(x => guideKey(x.name)).filter(x => codes.includes(codeOf(x)));
   guideState.favorites = [...new Set([...guideState.favorites, ...got])];
   saveGuideState();
-  guideViewFilter = 'favorites';
+  guideViewFilter = 'saved';
   setMode('plan');
   toggleGuideDock();
-  guideNote(got.length ? `공유받은 ${got.length}곳을 ☆ 즐겨찾기에 더했습니다` : '링크에 담긴 곳을 찾지 못했습니다. 다시 공유해 달라고 해 주세요');
+  guideNote(got.length ? `공유받은 ${got.length}곳을 [☆ 저장]에 더했습니다` : '링크에 담긴 곳을 찾지 못했습니다. 다시 공유해 달라고 해 주세요');
   history.replaceState(null, '', `#${k}-plan`); // 새로고침해도 다시 더하지 않게
 }
 addEventListener('hashchange', () => { if (location.hash.startsWith('#pick-')) location.reload(); });
@@ -3719,22 +3320,15 @@ const guideDockContent = document.getElementById('guideDockContent');
 if (guideDockContent && guideDockContent.dataset.uxBound !== '1') {
   guideDockContent.dataset.uxBound = '1';
   guideDockContent.addEventListener('click', event => {
-    const stageBtn = event.target.closest('[data-guide-stage]');
-    if (stageBtn) { guideStage = stageBtn.dataset.guideStage || 'choose'; applyGuideStage(); return; }
-    const fieldBtn = event.target.closest('[data-field-filter]');
-    if (fieldBtn) { fieldChoiceFilter = fieldBtn.dataset.fieldFilter || 'all'; applyFieldChoiceFilter(); return; }
     const filterBtn = event.target.closest('[data-guide-filter]');
-    if (filterBtn) { guideViewFilter = filterBtn.dataset.guideFilter || 'all'; applyGuideFilter(); return; }
+    if (filterBtn) { guideViewFilter = filterBtn.dataset.guideFilter; applyGuideFilter(); filterBtn.closest('.dock-content').scrollTop = 0; return; }
     if (event.target.closest('[data-guide-share]')) { sharePicks(); return; }
-    const actionBtn = event.target.closest('[data-guide-action]');
-    if (!actionBtn) return;
-    event.preventDefault(); event.stopPropagation();
-    let key = ''; try { key = decodeURIComponent(actionBtn.dataset.guideKey || ''); } catch (_) { key = actionBtn.dataset.guideKey || ''; }
-    const bucket = actionBtn.dataset.guideAction === 'favorite' ? 'favorites' : 'visited';
-    const set = new Set(guideState[bucket]);
-    if (set.has(key)) set.delete(key); else set.add(key);
-    guideState[bucket] = [...set]; saveGuideState(); applyGuideFilter();
-    if (set.has(key) && !calm.matches) actionBtn.animate({ transform: ['scale(1)', 'scale(1.14)', 'scale(.97)', 'scale(1)'] }, 280);
+    const btn = event.target.closest('[data-guide-save]');
+    if (!btn) return;
+    const key = btn.closest('.guide-card').dataset.guideKey, had = guideState.favorites.includes(key);
+    guideState.favorites = had ? guideState.favorites.filter(k => k !== key) : [...guideState.favorites, key];
+    saveGuideState(); applyGuideFilter();
+    if (!had && !calm.matches) btn.animate({ transform: ['scale(1)', 'scale(1.14)', 'scale(.97)', 'scale(1)'] }, 280);
   });
 }
 
@@ -3792,12 +3386,12 @@ function showDay(i) {
   }
   planBody.innerHTML = html + `<small style="margin:6px 0 0">항목을 누르면 설명이 펼쳐지고, 번호가 있으면 지도에서 그 장소로 이동합니다${isAll ? '. 장소 이름은 지도를 확대하면 보입니다' : ''}. 지도의 흰 동그라미는 일정에 없는 근처 추천 장소입니다(누르면 소개)</small>`;
   const dock = document.getElementById('guideDock');
-  const guideHtml = renderGuide(i);
-  dock.classList.toggle('empty', !guideHtml);
-  document.getElementById('guideDockContent').innerHTML = guideHtml;
+  const places = nearby();
+  dock.classList.toggle('empty', !places.length);
+  document.getElementById('guideDockContent').innerHTML = renderGuide(places);
   applyGuideFilter();
-  document.getElementById('guideDockCount').textContent = guideHtml ? `${isAll || i === 3 ? '전체 일정' : `${i+1}일차`} 장소 정보 · 관광지·식당·카페·쇼핑·숙소` : '날짜별 장소 정보';
-  if (!guideHtml) dock.classList.remove('open');
+  document.getElementById('guideDockCount').textContent = `일정에 없는 곳 ${places.length}곳`;
+  if (!places.length) dock.classList.remove('open');
   requestAnimationFrame(syncPlanGuideSpacing);
   // 원칙 탭처럼 핀이 없으면 그 여행지 일정 전체 범위
   const pts = near.length ? near : plans[cur].flatMap(x => x.items).filter(x => x[3] !== undefined && !isFar(x[3], x[4])).map(x => [x[3], x[4]]);
@@ -3989,22 +3583,41 @@ syncFar();
 
 <style id="uxFinalLayoutOverride">
   /* Final UX: 일정 포함 장소와 추가 추천 장소는 위아래로 쌓고, 각 카드 목록만 좌우로 스크롤 */
-  #guideDock .guide-list { display:flex !important; flex-direction:column !important; align-items:stretch !important; gap:8px !important; }
-  #guideDock .guide-group { display:block !important; width:100% !important; min-width:0 !important; }
-  #guideDock .guide-track { display:flex !important; flex-direction:row !important; flex-wrap:nowrap !important; overflow-x:auto !important; overflow-y:hidden !important; width:100% !important; min-width:0 !important; -webkit-overflow-scrolling:touch; }
-  #guideDock .guide-card { flex:0 0 390px !important; }
   #guideDock .guide-toolbar button:focus-visible, #guideDock .guide-action-btn:focus-visible, #guideDock .dock-toggle:focus-visible { outline:3px solid #74c0fc; outline-offset:2px; }
-  @media (max-width:700px) {
-    #guideDock .guide-card { flex-basis:min(84vw,390px) !important; }
-    #guideDock .guide-track { scrollbar-width:thin; }
-    #guideDock .guide-actions { gap:7px; }
-    #guideDock .guide-action-btn { min-height:34px; }
-  }
 </style>
 
 
 
 
+<style id="guideList">
+  /* 근처 갈 만한 곳: 걸러 보는 단추 한 줄 + 카드 목록 */
+  #guideDock .guide-toolbar { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0; background: #fff; }
+  #guideDock .guide-toolbar button { min-height: 34px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 17px; background: #fff; color: #495057; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  #guideDock .guide-toolbar button.on { border-color: var(--brand-line); background: var(--brand-soft); color: var(--brand-ink); }
+  #guideDock .guide-toolbar [data-guide-share] { margin-left: auto; border-color: #343a40; background: #343a40; color: #fff; }
+  #guideDock .guide-toolbar small { flex-basis: 100%; color: var(--brand-ink); font-size: 13px; font-weight: 700; }
+  #guideDock .guide-toolbar small:empty { display: none; }
+  #guideDock .guide-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 8px; }
+  #guideDock .guide-card { display: flex; gap: 12px; min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 9px; line-height: 1.5; }
+  #guideDock .guide-thumb { flex: 0 0 96px; width: 96px; height: 84px; border-radius: 7px; object-fit: cover; background: #f1f3f5; }
+  #guideDock .guide-content { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  #guideDock .guide-name { font-size: 15px; font-weight: 700; }
+  #guideDock .guide-name svg { width: 16px; height: 16px; margin-right: 2px; vertical-align: -3px; color: var(--muted); }
+  #guideDock .guide-io { margin-left: 6px; padding: 1px 7px; border-radius: 9px; background: #e7f5ff; color: #1971c2; font-size: 12px; white-space: nowrap; }
+  #guideDock .guide-card p { margin: 3px 0 0; color: #495057; font-size: 13px; }
+  #guideDock .guide-card p b { color: var(--muted); }
+  #guideDock .guide-actions { display: flex; align-items: center; gap: 14px; margin-top: auto; padding-top: 7px; font-size: 13px; }
+  #guideDock .guide-actions a { color: #1971c2; }
+  #guideDock .guide-action-btn { min-height: 34px; padding: 4px 12px; border: 1px solid #ced4da; border-radius: 8px; background: #fff; color: #343a40; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  #guideDock .guide-action-btn.selected { border-color: var(--brand-line); background: var(--brand-soft); color: var(--brand-ink); }
+  #guideDock .guide-foot { margin: 10px 2px 4px; color: var(--muted); font-size: 12px; }
+  #guideDock [hidden] { display: none; }
+  @media (max-width: 700px) {
+    #guideDock .guide-toolbar { gap: 4px; }
+    #guideDock .guide-toolbar button { padding: 5px 9px; }
+    #guideDock .guide-toolbar [data-guide-share] { flex-basis: 100%; }
+  }
+</style>
 <style id="tourSameAsDestinationLayout">
   /* 관광지 탐색도 여행지 선택과 동일한 구조: 왼쪽 한 줄 목록 + 옆 상세 사이드패널 + 오른쪽 지도 */
   @media (min-width:701px) {
@@ -4126,8 +3739,6 @@ syncFar();
     .tour-detail-body { padding:8px; }
     .tour-detail-card .ph { height:115px !important; }
   }
-  #guideDock .guide-toolbar i { font-style:normal; }
-  #guideDock .guide summary small { margin-left:auto; } /* 곳 수는 줄 가운데가 아니라 오른쪽 끝에 */
   .tour-detail-card .bd > a { color:#1971c2; }
   @media (min-width:701px) { body[data-mode="plan"] .leaflet-control-attribution { position:fixed; top:0; right:0; } } /* 지도 출처가 가이드 밑에 안 깔리게 */
   /* 움직임: 상세는 옆에서, 가이드와 휴대폰 상세는 아래에서 */
