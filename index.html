@@ -736,7 +736,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .time-label::before { display: none; }
   .far .time-label { display: none; }
   #legend summary { cursor: pointer; }
-  #legend i { display: inline-block; width: 26px; height: 0; vertical-align: middle; margin-right: 6px; }
   #plan, #cand { position: absolute; top: 10px; right: 10px; z-index: 1000; width: 400px; max-height: calc(100% - 110px); display: flex; flex-direction: column; font-size: 14px; }
   .more-btn:hover { background: var(--brand-soft); border-color: var(--brand-line); }
   #plan .plan-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 8px 0; }
@@ -772,7 +771,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .lv { display: inline-block; width: 11px; height: 11px; margin: 0 3px 0 8px; border-radius: 2px; vertical-align: -1px; }
   #planSel, #tourSel { width: 100%; padding: 7px 10px; font: inherit; font-weight: 700; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; }
   #plan .tabs { display: flex; gap: 4px; padding: 8px; align-items: center; }
-  #plan .tabs button { flex: 1; white-space: nowrap; padding: 7px 2px; }
+  #plan .tabs button { flex: 1 1 auto; white-space: nowrap; padding: 7px 2px; }
   #planBody { overflow: auto; padding: 0 10px 10px; }
   #planBody:empty { display: none; }
   #planBody h3 { margin: 4px 0 8px; font-size: 15px; }
@@ -797,7 +796,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   #planBody h3 .sub { display: block; margin-top: 2px; font-size: 12px; font-weight: normal; color: var(--muted); }
   /* 전체 보기(PC): 3일을 지도 아래에 나란히 — 시간 · 지도 번호 · 장소 · 소요 */
   @media (min-width: 701px) {
-    #plan.all #planBody { position: fixed; left: 10px; right: 56px; bottom: 24px; /* 오른쪽 56px은 확대 버튼 자리 */ max-height: 45vh; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 14px; padding: 8px 12px; background: inherit; border: inherit; border-radius: inherit; box-shadow: inherit; font-size: 13px; }
+    #plan.all #planBody { position: fixed; box-sizing: border-box; left: 10px; right: 56px; bottom: 10px; /* 오른쪽 56px은 확대 버튼 자리 */ max-height: 45vh; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 14px; padding: 8px 12px; background: inherit; border: inherit; border-radius: inherit; box-shadow: inherit; font-size: 13px; }
     #plan.all #planBody li { padding: 4px 2px; }
     #plan.all #planBody section { margin-top: 0; }
     #plan.all #planBody > small { grid-column: 1 / -1; }
@@ -814,26 +813,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
   #planBody .more { color: var(--muted); font-size: 13px; margin-left: 4px; }
   #planBody .air { margin: 0 0 6px; padding: 7px 9px; background: #f1f3f5; border-radius: 6px; font-size: 13px; }
   #planBody .tip { margin-top: 8px; padding: 8px; background: #fff9db; border-radius: 6px; }
-  /* 여행 가이드는 우측 일정 패널에서 분리해 화면 하단의 넓은 드로어로 표시 */
-  #guideDock { position: fixed; z-index: 1100; left: 10px; right: 56px; bottom: 10px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.98); box-shadow: 0 4px 20px rgba(30,24,32,.2); overflow: hidden; display: none; }
-  body[data-mode="plan"] #guideDock:not(.empty) { display: block; }
-  #guideDock.empty { display: none !important; }
+  #nearBody { overflow: auto; overscroll-behavior: contain; padding: 0 10px 10px; }
+  #nearBody:empty { display: none; }
   #plan.plan-hidden { display:none !important; }
   #planReopen { display:none; position:fixed; z-index:1200; right:10px; top:10px; padding:9px 12px; border:1px solid var(--line); border-radius:9px; background:#fff; color:var(--brand-ink); font:inherit; font-weight:800; box-shadow:0 3px 12px rgba(0,0,0,.15); cursor:pointer; }
   body[data-mode="plan"] #plan.plan-hidden + #planReopen { display:block; }
-  #guideDock .dock-resize { height:16px; flex:0 0 16px; cursor:ns-resize; background:linear-gradient(to bottom, #e9ecef 0 2px, transparent 2px 100%); position:relative; touch-action:none; }
-  #guideDock .dock-resize:after { content:""; position:absolute; width:46px; height:3px; border-radius:3px; background:#adb5bd; left:50%; top:3px; transform:translateX(-50%); }
-  #guideDock .dock-head { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:46px; padding:0 16px; cursor:pointer; background:#fff; }
-  #guideDock .dock-head strong { font-size:14px; }
-  #guideDock .dock-head small { color:var(--muted); font-size:12px; }
-  #guideDock .dock-toggle { flex:none; white-space:nowrap; border:1px solid var(--line); border-radius:7px; background:#fff; padding:5px 12px; color:var(--brand-ink); font:inherit; font-weight:700; cursor:pointer; }
-  #guideDock.open { height: min(var(--guide-height, 58vh), calc(100vh - 24px)); max-height:calc(100vh - 24px); display:flex; flex-direction:column; }
-  #guideDock .dock-content { display:none; flex:1 1 auto; min-height:0; overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain; padding:0 14px 18px; scrollbar-width:thin; }
-  #guideDock.open .dock-content { display:block; }
-  @media (max-width:700px) {
-    #guideDock { left:6px; right:6px; bottom:6px; }
-    #guideDock.open { height:min(62vh, 620px); max-height:calc(100vh - 16px); }
-  }
   .step-label { background: #fff; border: 1px solid var(--brand); color: var(--brand); font-weight: bold; font-size: 12px; padding: 1px 6px; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
   .step-label::before { display: none; }
   .zout .step-label.all { display: none; }
@@ -948,95 +932,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     body[data-mode="tour"] .tpop img, body[data-mode="tour"] .tpop .pd { display: none; } /* 지도가 작아 팝업은 이름만, 사진·설명은 아래 카드에서 */
   }
   .step { background: var(--brand); color: #fff; border-radius: 14px; width: 100%; height: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
-  /* 하단 가이드 컴팩트 레이아웃: 한 줄 카드가 한눈에 보이도록 높이 축소 */
-  #guideDock.open { height: min(34vh, 310px); min-height: 220px; max-height: calc(100vh - 24px); }
-  #guideDock .dock-head { min-height: 40px; flex: 0 0 40px; }
-  #guideDock .dock-content { padding: 0 12px 10px; }
-  @media (max-width:700px) {
-    #guideDock.open { height: min(40vh, 280px); min-height: 190px; max-height: calc(100vh - 16px); }
-  }
 </style>
-
-<style id="guideScrollFinal">
-  /* 가이드: 일정 포함 장소와 추가 추천 장소를 위아래로 쌓고, 패널 내부 세로 스크롤 + 각 목록 가로 스크롤 지원 */
-  #guideDock.open { height: min(36vh, 320px) !important; min-height: 210px !important; max-height: calc(100vh - 20px) !important; display:flex !important; flex-direction:column !important; }
-  #guideDock .dock-head { flex: 0 0 40px !important; min-height:40px !important; }
-  #guideDock .dock-content { display:none; flex:1 1 auto !important; min-height:0 !important; overflow-y:auto !important; overflow-x:hidden !important; overscroll-behavior:contain; padding:0 12px 12px !important; scrollbar-width:thin; }
-  #guideDock.open .dock-content { display:block !important; }
-  @media (max-width:700px) {
-    #guideDock.open { height:min(48vh,420px) !important; min-height:220px !important; }
-  }
-</style>
-
-
-
-
-
-<style id="guideResizableFix">
-  /* 드래그 손잡이와 높이는 이 규칙을 최종 기준으로 사용 */
-  #guideDock.open {
-    height: min(var(--guide-height, min(36vh, 320px)), calc(100vh - 24px)) !important;
-    min-height: 190px !important;
-    max-height: calc(100vh - 24px) !important;
-    display: flex !important;
-    flex-direction: column !important;
-  }
-  #guideDock .dock-resize {
-    position: relative !important;
-    z-index: 3;
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 18px !important;
-    height: 18px !important;
-    min-height: 18px !important;
-    cursor: ns-resize !important;
-    touch-action: none !important;
-    user-select: none;
-    -webkit-user-select: none;
-    background: #f8f9fa !important;
-    border-bottom: 1px solid #e9ecef;
-  }
-  #guideDock .dock-resize:before {
-    content: "";
-    width: 44px;
-    height: 4px;
-    border-radius: 2px;
-    background: #ced4da;
-    pointer-events: none;
-  }
-  #guideDock .dock-resize:after {
-    display: none !important;
-  }
-  #guideDock .dock-resize.is-dragging,
-  #guideDock .dock-resize:active {
-    background: #e7f5ff !important;
-    cursor: grabbing !important;
-  }
-  #guideDock.open .dock-content {
-    flex: 1 1 auto !important;
-    min-height: 0 !important;
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
-  }
-</style>
-
-
-<style id="guidePlanNoOverlap">
-  /* 전체 일정 목록은 하단 가이드의 실제 높이만큼 위로 올라가도록 JS가 bottom 값을 갱신한다. */
-  @media (min-width: 701px) {
-    #plan.all #planBody { box-sizing: border-box; }
-    body:has(#guideDock.open) #plan.all #planBody { display: none; } /* 3일 표와 가이드는 한 번에 하나만: 지도와 날짜 단추가 안 가려지게 */
-  }
-  @media (max-width: 700px) { body:has(#guideDock.open) #planBody { display: none; } }
-  #guideDock:not(.open) .dock-resize { display: none !important; } /* 높이 손잡이는 펼쳤을 때만 */
-</style>
-
 
 <style id="uxFinalPolish">
-  /* Adaptive layout: schedule and dock reserve separate screen areas on both desktop and mobile. */
-  #guideDock.open { height: var(--guide-height, min(50vh, 450px)) !important; min-height: 190px !important; max-height: calc(100vh - 16px) !important; }
-  #guideDock .dock-content { overflow-y: auto !important; overflow-x: hidden !important; overscroll-behavior: contain; scrollbar-width: thin; }
   .cp[data-k="카페"] { border-color:#0c8599; }
   .cp[data-k="쇼핑"] { border-color:#7950f2; }
   .cp-label.cafe { color:#0c8599; }
@@ -1044,13 +942,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
   @media (min-width:701px) {
     #plan:not(.plan-hidden) { max-height: calc(100vh - var(--plan-top, 110px) - 10px); }
     #planReopen { top: var(--plan-top, 110px); left: 10px; right: auto; }
-    #plan.all #planBody { bottom: var(--guide-reserve, 24px); }
   }
   @media (max-width:700px) {
-    #plan:not(.plan-hidden) { position:fixed !important; top:auto !important; bottom:var(--mobile-plan-bottom, 10px) !important; left:6px !important; right:6px !important; width:auto !important; max-height:var(--mobile-plan-max, 48vh) !important; z-index:1000 !important; }
-    #guideDock { left:6px !important; right:6px !important; bottom:6px !important; z-index:1105 !important; }
-    #guideDock.open { height:var(--guide-height, min(42vh, 360px)) !important; max-height:calc(100vh - 16px) !important; }
-    #guideDock .dock-head { min-height:40px; }
+    #plan:not(.plan-hidden) { position:fixed !important; top:auto !important; bottom:10px !important; left:6px !important; right:6px !important; width:auto !important; max-height:48dvh !important; z-index:1000 !important; }
     #planReopen { top:10px; right:10px; }
   }
 </style>
@@ -1072,9 +966,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
   /* 지도 위 버튼: 켜짐 = 흰 바탕, 꺼짐 = 회색 + 줄. 멀리서는 원래 안 보이는 것(near)은 버튼도 숨김 */
   #candBtns { position: absolute; z-index: 1000; top: 10px; left: calc(var(--cw) + 10px); right: 10px; margin: 0; }
   #candBtns button { min-height: 34px; box-shadow: 0 1px 4px rgba(30,24,32,.18); }
+  #candBtns .key span { display: inline-block; width: 20px; margin: 0 4px 0 10px; vertical-align: middle; } /* 선 색 안내 겸 켜고 끄는 단추 */
   #candBtns button[aria-pressed="false"] { background: #e9ecef; color: #5c636a; text-decoration: line-through; }
   #candBtns button[aria-pressed="false"] span { filter: grayscale(1); }
-  #map.far ~ #candBtns .near { display: none; }
+  #map.far ~ #candBtns .near { visibility: hidden; } /* 자리는 남겨 두어야 mapPad가 확대 뒤 높이를 앎 */
+  #candBtns { pointer-events: none; } #candBtns button { pointer-events: auto; } /* 단추 사이 빈 곳은 지도 */
 
   body[data-mode="cand"] #cand { flex-direction: row; gap: 14px; left: 10px; right: auto; bottom: 10px; width: calc(var(--cw) - 20px); max-height: none; box-sizing: border-box; padding: 0 14px; overflow: hidden; }
   .cand-list-pane { flex: 1; min-width: 0; overflow-y: auto; padding-bottom: 14px; container-type: inline-size; scrollbar-width: thin; }
@@ -1150,6 +1046,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
     body[data-mode="cand"] #head { width: auto; padding: 8px 10px 0; }
     body[data-mode="cand"] #cand { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 55%; padding: 0 10px; border-radius: 12px 12px 0 0; }
     #candBtns { top: 92px; left: 10px; }
+    #candBtns .key { min-height: 26px; padding: 2px 8px; font-size: 12px; white-space: nowrap; } /* 지도가 작아 납작하게 */
+    #candBtns .key span { width: 14px; margin: 0 3px 0 7px; }
     #candDetail { margin: 0 -10px; border: 0; }
     .cand-cols { padding-top: 12px; }
     body[data-mode="cand"] .leaflet-bottom { bottom: 55%; } /* 지도 출처가 목록에 안 가리게 */
@@ -1257,9 +1155,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <div id="cardsEtc"></div>
       <details id="legend">
         <summary><b>지도 보는 법</b> <small>(눌러서 열기)</small></summary>
-        <i style="border-top:4px solid #e03131"></i>신칸센<br>
-        <i style="border-top:3px solid #5f3dc4"></i>전철·특급<br>
-        <i style="border-top:3px dashed #495057"></i>버스·택시<br>
         <span style="color:#f08c00">■</span> 추천 료칸 &nbsp; ○ 환승역 &nbsp; <span style="color:#868e96">✈</span> 공항<br>
         <span class="tp" style="display:inline-flex;vertical-align:-5px;background:#1971c2">1</span> 실내 <span class="tp" style="display:inline-flex;vertical-align:-5px">1</span> 야외 <span class="tp" style="display:inline-flex;vertical-align:-5px;background:#0c8599">1</span> 실내+야외 관광지(번호 = 관광지 탐색 카드 번호)<br>
         <small>후보지를 누르면 그곳의 관광지·료칸·가는 길만 남습니다. 대표 관광지 5곳은 이름이 바로 보이고, 나머지 이름은 더 확대하면 보입니다. 료칸·구간 시간도 확대해야 보입니다. 선은 역 사이를 직선으로 이은 것이라 실제 선로와 다릅니다</small>
@@ -1297,14 +1192,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
   </div>
 </div>
 <style id="tourCur">
-  /* 최종 보정: 관광지와 식당을 데스크톱에서 좌우 2열로 배치해 한 화면에 한 줄씩 표시 */
-  @media (min-width: 900px) {
-    #guideDock.open { height: min(30vh, 270px); min-height: 220px; }
-  }
-  @media (max-width: 899px) {
-    #guideDock.open { height: min(42vh, 360px); min-height: 210px; }
-    #guideDock .dock-content { overflow-y: auto !important; }
-  }
 </style>
 <div id="plan">
   <div class="plan-top"><span>여행 일정</span><button type="button" onclick="togglePlanPanel(false)" aria-label="일정 패널 닫기" style="border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 9px;cursor:pointer;font:inherit;color:var(--brand-ink);font-weight:700">일정 닫기 ×</button>
@@ -1339,21 +1226,18 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <button data-day="1" onclick="showDay(1)">2일차</button>
     <button data-day="2" onclick="showDay(2)">3일차</button>
     <button data-day="3" onclick="showDay(3)">아기 기준</button>
+    <button data-day="near" onclick="showDay('near')">근처 장소</button>
   </div>
   <div id="planBody"></div>
+  <div id="nearBody"></div>
 </div>
 <button id="planReopen" type="button" onclick="togglePlanPanel(true)">일정 열기 ☰</button>
-<div id="guideDock" class="empty">
-  <div class="dock-resize" id="guideResize" title="위아래로 끌어 크기 조절" aria-label="근처 갈 만한 곳 크기 조절"></div>
-  <div class="dock-head" onclick="toggleGuideDock()"><div><strong>근처 갈 만한 곳</strong> <small id="guideDockCount"></small></div><button class="dock-toggle" id="guideDockBtn" type="button">펼치기 ⌃</button></div>
-  <div class="dock-content" id="guideDockContent"></div>
-</div>
 <div id="map"></div>
 <div id="candBtns">
+  <button class="key" aria-pressed="true" onclick="toggle(routeLayer, this)" title="누르면 선을 숨기거나 다시 보입니다">교통편<span style="border-top:4px solid #e03131"></span>신칸센<span style="border-top:3px solid #5f3dc4"></span>전철·특급<span style="border-top:3px dashed #495057"></span>버스·택시</button>
   <button class="near" onclick="closeCandDetail()">후보지 전체</button>
   <button class="near" aria-pressed="true" onclick="toggle(sightLayer, this)"><span style="color:#2b8a3e">●</span> 관광지</button>
   <button class="near" aria-pressed="true" onclick="toggle(ryokanLayer, this)"><span style="color:#f08c00">■</span> 료칸</button>
-  <button aria-pressed="true" onclick="toggle(routeLayer, this)"><span style="color:#e03131">━</span> 교통편</button>
 </div>
 <style id="candCur"></style>
 <script id="leaflet-1.9.4-js">/* 지도 부품 Leaflet 1.9.4 (BSD-2). 인터넷 서버가 잠깐 안 돼도 화면이 열리게 파일 안에 넣음 */
@@ -1719,9 +1603,10 @@ function closeCandDetail() {
 }
 // 지도에서 패널에 안 가린 부분(휴대폰은 제목과 아래 목록 사이)에 맞추는 여백
 function mapPad(side = 90) { // PC 옆 여백: 90 = 관광지 이름표 자리
-  if (innerWidth > 700) return { paddingTopLeft: [side, 56], paddingBottomRight: [side, 30] };
   const m = document.body.dataset.mode, panel = document.getElementById(m === 'tour' ? 'tour' : 'cand');
-  return { paddingTopLeft: [40, document.getElementById('head').getBoundingClientRect().bottom + (m === 'cand' ? 50 : 12)], paddingBottomRight: [40, innerHeight - panel.getBoundingClientRect().top + 16] };
+  const btns = m === 'cand' && document.querySelector(spotSel === null ? '#candBtns .key' : '#candBtns').getBoundingClientRect().bottom + 10; // 지도 위 단추가 두 줄이어도 핀이 안 가려지게
+  if (innerWidth > 700) return { paddingTopLeft: [side, btns || 56], paddingBottomRight: [side, 30] };
+  return { paddingTopLeft: [40, btns || document.getElementById('head').getBoundingClientRect().bottom + 12], paddingBottomRight: [40, innerHeight - panel.getBoundingClientRect().top + 16] };
 }
 
 // 관광지 탐색 데이터: 지역마다 대표 TOP 5(top 1~5) + 더 보기(top 0). 지도 번호 = 목록 순서
@@ -3085,7 +2970,7 @@ let cur = 'atami';
 function selectPlan(v) { cur = v; document.getElementById('planSel').value = v; showDay('all'); }
 const dayLayer = L.layerGroup().addTo(map);
 let stepMarkers = [];
-const planBody = document.getElementById('planBody');
+const planBody = document.getElementById('planBody'), nearBody = document.getElementById('nearBody');
 planBody.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('li')) e.target.click(); });
 // 지도 이름표용 짧은 이름: '택시로 아타미 매화원 (5분)' → '아타미 매화원'
 const shortName = place => place.replace(/^(?:(?:택시로|송영 차로)\s+|(?:신칸센|게이큐선|에어라이너 버스|특급 구로시오|JR 간사이공항선|라피트|난카이 특급 라피트|체크아웃|특급 오도리코|고속버스|리무진 버스|긴테쓰 특급|유노야마선|뮤스카이)\s*→\s*)+/, '').split(/ \(| · | →/)[0];
@@ -3134,147 +3019,34 @@ function renderGuide(list) {
       + `<p>${guideEsc(x.desc)}</p>${x.baby ? `<p><b>참고</b> ${guideEsc(x.baby)}</p>` : ''}<div class="guide-actions"><button type="button" class="guide-action-btn" data-guide-save></button><a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">지도 ↗</a><a href="https://www.google.com/search?tbm=isch&q=${q}" target="_blank" rel="noopener">사진 ↗</a></div></div></article>`;
   };
   const tabs = Object.entries(GUIDE_FILTERS).filter(([, [, ok]]) => list.some(ok)).map(([f, [label]]) => `<button type="button" data-guide-filter="${f}">${label}</button>`).join('');
-  return `<div class="guide-toolbar">${tabs}<button type="button" data-guide-filter="saved">☆ 저장 <b></b></button><button type="button" data-guide-share>저장한 곳 공유</button><small role="status"></small></div>`
+  return `<h3>근처 갈 만한 곳 <span>일정에 없는 곳 ${list.length}곳</span></h3><div class="guide-toolbar">${tabs}<button type="button" data-guide-filter="saved">☆ 저장 <b></b></button><button type="button" data-guide-share>저장한 곳 공유</button><small role="status"></small></div>`
     + `<div class="guide-list">${list.map(card).join('')}</div><p class="guide-foot"></p>`;
 }
 // 공항·도쿄 환승역: 핀은 찍되 화면 맞춤에서는 빼서 여행지 시내 동선이 잘 보이게
 const FAR = [HND, SHINAGAWA, KIX1, TOKYO, CENTRAIR, NAGOYA, YOKKAICHI, SZ_MISHIMA, SH_HINENO, KOB_UKB, BEP_OIT, MYZ_KMI];
 const isFar = (lat, lng) => FAR.some(p => p[0] === lat && p[1] === lng);
-// 일정표·가이드가 실제로 가리는 만큼 비워서 핀이 뒤에 숨지 않게
-const topOf = (...ids) => Math.min(...ids.map(id => { const r = document.getElementById(id).getBoundingClientRect(); return r.height ? r.top : innerHeight; }));
+// 일정표가 실제로 가리는 만큼 비워서 핀이 뒤에 숨지 않게
 const fitPad = () => {
-  const mobile = innerWidth < 701, plan = document.getElementById('plan'), all = plan.classList.contains('all');
+  const mobile = innerWidth < 701, plan = document.getElementById('plan');
   const top = document.getElementById('head').offsetHeight + (mobile ? 30 : 40);
-  const bottom = innerHeight - topOf('guideDock', ...(mobile ? ['plan'] : all ? ['planBody'] : [])) + 24;
+  const cover = (mobile ? plan : plan.classList.contains('all') ? planBody : null)?.getBoundingClientRect(); // 아래를 가리는 칸
+  const bottom = cover?.height ? innerHeight - cover.top + 24 : 40;
   return { paddingTopLeft: [mobile ? 20 : plan.offsetWidth + 40, top], paddingBottomRight: [mobile ? 20 : 40, Math.min(bottom, innerHeight - top - 60)] };
 };
-let fitPlan = () => {};
 // '택시로 기노미야 신사 (5~10분)' → ['택시로 기노미야 신사', '5~10분']: 괄호 속 소요 시간·거리는 오른쪽 칸으로
 const splitDur = s => [s.replace(/\s*\([^)]*\)/g, ''), (s.match(/\([^)]*\)/g) || []).map(x => x.slice(1, -1)).join(' · ')];
-// i: 0~2 = 일차, 3 = 아기 기준, 'all' = 3일 전체를 한 지도에 (일차별 색)
 function togglePlanPanel(show) {
   const panel = document.getElementById('plan');
   panel.classList.toggle('plan-hidden', !show);
-  requestAnimationFrame(syncPlanGuideSpacing);
-  setTimeout(() => { syncPlanGuideSpacing(); map.invalidateSize(); if (typeof placeCmp === 'function') placeCmp(); }, 180);
+  setTimeout(() => { map.invalidateSize(); if (typeof placeCmp === 'function') placeCmp(); }, 180);
 }
-// 하단 가이드 크기 조절: 실제 height를 inline !important로 갱신해 기존 반응형 CSS와 충돌하지 않도록 처리
-(() => {
-  const dock = document.getElementById('guideDock');
-  const grip = document.getElementById('guideResize');
-  const button = document.getElementById('guideDockBtn');
-  if (!dock || !grip || grip.dataset.resizeBound === '1') return;
-  grip.dataset.resizeBound = '1';
-
-  const MIN_HEIGHT = 190;
-  const maxHeight = () => Math.max(MIN_HEIGHT, window.innerHeight - 24);
-  let dragging = false;
-  let pointerId = null;
-  let pointerStartY = 0;
-  let heightStart = 0;
-
-  const applyHeight = value => {
-    const height = Math.max(MIN_HEIGHT, Math.min(maxHeight(), value));
-    // 기존 CSS의 height: ... !important 규칙보다 우선하도록 inline important로 지정
-    dock.style.setProperty('--guide-height', `${height}px`);
-    dock.style.setProperty('height', `${height}px`, 'important');
-    requestAnimationFrame(syncPlanGuideSpacing);
-    return height;
-  };
-
-  grip.addEventListener('pointerdown', event => {
-    if (event.pointerType === 'mouse' && event.button !== 0) return;
-    if (dock.classList.contains('empty')) return;
-
-    if (!dock.classList.contains('open')) {
-      dock.classList.add('open');
-      if (button) button.textContent = '접기 ⌄';
-      heightStart = applyHeight(280);
-    } else {
-      heightStart = dock.getBoundingClientRect().height;
-    }
-
-    dragging = true;
-    pointerId = event.pointerId;
-    pointerStartY = event.clientY;
-    grip.classList.add('is-dragging');
-    try { grip.setPointerCapture(event.pointerId); } catch (_) {}
-    event.preventDefault();
-  });
-
-  const onPointerMove = event => {
-    if (!dragging || (pointerId !== null && event.pointerId !== pointerId)) return;
-    applyHeight(heightStart + pointerStartY - event.clientY);
-    event.preventDefault();
-  };
-
-  const stopDragging = event => {
-    if (!dragging || (event && pointerId !== null && event.pointerId !== undefined && event.pointerId !== pointerId)) return;
-    dragging = false;
-    pointerId = null;
-    grip.classList.remove('is-dragging');
-    if (typeof map !== 'undefined' && map && map.invalidateSize) {
-      requestAnimationFrame(() => map.invalidateSize());
-    }
-  };
-
-  window.addEventListener('pointermove', onPointerMove, { passive: false });
-  window.addEventListener('pointerup', stopDragging);
-  window.addEventListener('pointercancel', stopDragging);
-  grip.addEventListener('lostpointercapture', stopDragging);
-
-  window.addEventListener('resize', () => {
-    const current = parseFloat(dock.style.getPropertyValue('--guide-height'));
-    if (Number.isFinite(current) && current > 0) applyHeight(current);
-    requestAnimationFrame(syncPlanGuideSpacing);
-  });
-})();
-// 전체 일정(3일 보기)에서 하단 가이드가 일정 목록을 덮지 않도록 일정 영역의 하단 위치를 동적으로 확보
-function syncPlanGuideSpacing() {
-  const plan = document.getElementById('plan');
-  const planBody = document.getElementById('planBody');
-  const dock = document.getElementById('guideDock');
-  if (!plan || !planBody) return;
-  const mobile = window.innerWidth < 701;
-  const planVisible = !plan.classList.contains('plan-hidden') && document.body.dataset.mode === 'plan';
-  const dockVisible = !!(dock && !dock.classList.contains('empty') && getComputedStyle(dock).display !== 'none' && dock.getBoundingClientRect().height > 0 && document.body.dataset.mode === 'plan');
-  const dockHeight = dockVisible ? Math.ceil(dock.getBoundingClientRect().height) : 0;
-  if (mobile) {
-    planBody.style.removeProperty('bottom');
-    const reserve = dockVisible ? dockHeight + 14 : 10;
-    const headerHeight = document.getElementById('head')?.getBoundingClientRect().height || 0;
-    const available = Math.max(150, window.innerHeight - reserve - Math.max(80, headerHeight) - 20);
-    const panelMax = Math.max(150, Math.min(window.innerHeight * 0.48, available));
-    plan.style.setProperty('bottom', `${reserve}px`, 'important');
-    plan.style.setProperty('max-height', `${panelMax}px`, 'important');
-    plan.style.setProperty('top', 'auto', 'important');
-  } else {
-    plan.style.removeProperty('bottom');
-    plan.style.removeProperty('top');
-    const planTop = Math.ceil(document.getElementById('head').getBoundingClientRect().bottom) + 8;
-    document.body.style.setProperty('--plan-top', `${planTop}px`);
-    if (dockVisible) {
-      const max = Math.max(180, window.innerHeight - planTop - dockHeight - 22);
-      plan.style.setProperty('max-height', `${max}px`, 'important');
-      if (plan.classList.contains('all')) planBody.style.setProperty('bottom', `${dockHeight + 22}px`, 'important');
-      else planBody.style.removeProperty('bottom');
-    } else {
-      plan.style.removeProperty('max-height');
-      planBody.style.removeProperty('bottom');
-    }
-  }
-  if (!planVisible) plan.style.removeProperty('max-height');
+// PC: 일정 칸은 제목 상자 바로 아래에서 시작
+function syncPlanTop() {
+  document.body.style.setProperty('--plan-top', `${Math.ceil(document.getElementById('head').getBoundingClientRect().bottom) + 8}px`);
 }
-function toggleGuideDock() {
-  const dock = document.getElementById('guideDock');
-  if (dock.classList.contains('empty')) return;
-  const open = dock.classList.toggle('open');
-  document.getElementById('guideDockBtn').textContent = open ? '접기 ⌄' : '펼치기 ⌃';
-  requestAnimationFrame(syncPlanGuideSpacing);
-  setTimeout(() => { map.invalidateSize(); fitPlan(); }, 220);
-}
+addEventListener('resize', syncPlanTop);
 function applyGuideFilter() {
-  const root = document.getElementById('guideDockContent'), cards = [...root.querySelectorAll('.guide-card')];
+  const root = nearBody, cards = [...root.querySelectorAll('.guide-card')];
   if (!cards.length) return;
   if (!root.querySelector(`[data-guide-filter="${guideViewFilter}"]`)) guideViewFilter = 'all'; // 이 여행지에 없는 종류
   let saved = 0;
@@ -3294,7 +3066,7 @@ function applyGuideFilter() {
 // 저장한 곳 공유: 지금 여행지의 ☆ 목록을 짧은 코드로 주소에 담고(#pick-atami-1a2b.3c4d), 받은 쪽은 자기 ☆ 목록에 더함
 const SHARE_URL = 'https://hyunsu-kor.github.io/japan-trip/';
 const codeOf = s => { let h = 5381; for (const c of s) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
-const guideNote = text => { document.querySelector('#guideDockContent .guide-toolbar small').textContent = text; };
+const guideNote = text => { nearBody.querySelector('.guide-toolbar small').textContent = text; };
 async function sharePicks() {
   const list = nearby().map(x => guideKey(x.name)).filter(k => guideState.favorites.includes(k));
   const url = `${SHARE_URL}#pick-${cur}-${list.map(codeOf).join('.')}`;
@@ -3311,34 +3083,31 @@ function takePicks(k, codes) {
   saveGuideState();
   guideViewFilter = 'saved';
   setMode('plan');
-  toggleGuideDock();
+  showDay('near');
   guideNote(got.length ? `공유받은 ${got.length}곳을 [☆ 저장]에 더했습니다` : '링크에 담긴 곳을 찾지 못했습니다. 다시 공유해 달라고 해 주세요');
   history.replaceState(null, '', `#${k}-plan`); // 새로고침해도 다시 더하지 않게
 }
 addEventListener('hashchange', () => { if (location.hash.startsWith('#pick-')) location.reload(); });
-const guideDockContent = document.getElementById('guideDockContent');
-if (guideDockContent && guideDockContent.dataset.uxBound !== '1') {
-  guideDockContent.dataset.uxBound = '1';
-  guideDockContent.addEventListener('click', event => {
-    const filterBtn = event.target.closest('[data-guide-filter]');
-    if (filterBtn) { guideViewFilter = filterBtn.dataset.guideFilter; applyGuideFilter(); filterBtn.closest('.dock-content').scrollTop = 0; return; }
-    if (event.target.closest('[data-guide-share]')) { sharePicks(); return; }
-    const btn = event.target.closest('[data-guide-save]');
-    if (!btn) return;
-    const key = btn.closest('.guide-card').dataset.guideKey, had = guideState.favorites.includes(key);
-    guideState.favorites = had ? guideState.favorites.filter(k => k !== key) : [...guideState.favorites, key];
-    saveGuideState(); applyGuideFilter();
-    if (!had && !calm.matches) btn.animate({ transform: ['scale(1)', 'scale(1.14)', 'scale(.97)', 'scale(1)'] }, 280);
-  });
-}
+nearBody.addEventListener('click', event => {
+  const filterBtn = event.target.closest('[data-guide-filter]');
+  if (filterBtn) { guideViewFilter = filterBtn.dataset.guideFilter; applyGuideFilter(); nearBody.scrollTop = 0; return; }
+  if (event.target.closest('[data-guide-share]')) { sharePicks(); return; }
+  const btn = event.target.closest('[data-guide-save]');
+  if (!btn) return;
+  const key = btn.closest('.guide-card').dataset.guideKey, had = guideState.favorites.includes(key);
+  guideState.favorites = had ? guideState.favorites.filter(k => k !== key) : [...guideState.favorites, key];
+  saveGuideState(); applyGuideFilter();
+  if (!had && !calm.matches) btn.animate({ transform: ['scale(1)', 'scale(1.14)', 'scale(.97)', 'scale(1)'] }, 280);
+});
 
+// i: 0~2 = 일차, 3 = 아기 기준, 'all' = 3일 전체를 한 지도에 (일차별 색), 'near' = 일정에 없는 근처 장소 목록
 function showDay(i) {
-  const isAll = i === 'all';
+  const isNear = i === 'near', isAll = i === 'all' || isNear; // 근처 장소를 볼 때 지도는 3일 전체
   const days = isAll ? plans[cur].slice(0, 3).map((d, k) => [d, k]) : [[plans[cur][i], i]];
   dayLayer.clearLayers(); stepMarkers = [];
   [sightLayer, ryokanLayer, routeLayer, spotLayer, airportLayer].forEach(l => map.removeLayer(l));
   document.querySelectorAll('#plan .tabs button').forEach(b => b.classList.toggle('on', b.dataset.day === String(i)));
-  document.getElementById('plan').classList.toggle('all', isAll);
+  document.getElementById('plan').classList.toggle('all', i === 'all');
   const near = [];
   let html = '';
   for (const [d, k] of days) {
@@ -3384,19 +3153,16 @@ function showDay(i) {
       .addTo(dayLayer).bindTooltip(name, { permanent: true, direction: 'right', offset: [12, 0], className: `cp-label${kind === '식당' ? ' food' : kind === '카페' ? ' cafe' : kind === '쇼핑' ? ' shop' : ''}` })
       .bindPopup(`<b>${ICON[kind]} ${name}</b> <small>· ${tag}</small>${krBadge(kr)}<br>${desc}${baby ? `<br>아기: ${baby}` : ''}<br>${rough ? '<small>지도 위치는 대략값, 링크가 정확</small><br>' : ''}${photo(jp)} · <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(jp)}" target="_blank">구글 지도</a>`);
   }
-  planBody.innerHTML = html + `<small style="margin:6px 0 0">항목을 누르면 설명이 펼쳐지고, 번호가 있으면 지도에서 그 장소로 이동합니다${isAll ? '. 장소 이름은 지도를 확대하면 보입니다' : ''}. 지도의 흰 동그라미는 일정에 없는 근처 추천 장소입니다(누르면 소개)</small>`;
-  const dock = document.getElementById('guideDock');
+  planBody.innerHTML = isNear ? '' : html + `<small style="margin:6px 0 0">항목을 누르면 설명이 펼쳐지고, 번호가 있으면 지도에서 그 장소로 이동합니다${isAll ? '. 장소 이름은 지도를 확대하면 보입니다' : ''}. 지도의 흰 동그라미는 일정에 없는 근처 추천 장소입니다(누르면 소개)</small>`;
   const places = nearby();
-  dock.classList.toggle('empty', !places.length);
-  document.getElementById('guideDockContent').innerHTML = renderGuide(places);
-  applyGuideFilter();
-  document.getElementById('guideDockCount').textContent = `일정에 없는 곳 ${places.length}곳`;
-  if (!places.length) dock.classList.remove('open');
-  requestAnimationFrame(syncPlanGuideSpacing);
+  document.querySelector('#plan [data-day="near"]').hidden = !places.length;
+  nearBody.innerHTML = isNear ? renderGuide(places) : '';
+  if (isNear) applyGuideFilter();
+  planBody.scrollTop = nearBody.scrollTop = 0;
   // 원칙 탭처럼 핀이 없으면 그 여행지 일정 전체 범위
   const pts = near.length ? near : plans[cur].flatMap(x => x.items).filter(x => x[3] !== undefined && !isFar(x[3], x[4])).map(x => [x[3], x[4]]);
-  fitPlan = () => { syncPlanGuideSpacing(); map.fitBounds(L.latLngBounds(pts), { ...fitPad(), maxZoom: 14 }); };
-  fitPlan();
+  syncPlanTop();
+  map.fitBounds(L.latLngBounds(pts), { ...fitPad(), maxZoom: 14 });
   placeCpLabels(); // 지도가 안 움직여 moveend가 없을 때 대비
 }
 // 이름표 자리: 오른쪽이 핀·앞서 놓은 이름표·패널·화면 끝에 걸리면 왼쪽, 둘 다 겹치면 숨김(확대하면 다시 보임). 지도가 움직일 때마다 다시
@@ -3423,7 +3189,7 @@ function placeCpLabels() {
   if (document.body.dataset.mode === 'plan') { // 제목 상자·일정 패널 밑으로도 안 숨게
     placeLabels(dayLayer, 'step-label', 14, '#map .step, #head, #plan, #planBody', true);
     placeLabels(dayLayer, 'cp-label', 12, '#map .step, #map .step-label, #map .cp, #head, #plan, #planBody');
-  } else placeLabels(sightLayer, 'tl', 16, '#map .sp .pin, #map .spot-label, #map .tp, #map .ry, #head, #candBtns');
+  } else placeLabels(sightLayer, 'tl', 16, '#map .sp .pin, #map .spot-label, #map .tp, #map .ry, #head, #candBtns button');
 }
 map.on('moveend', placeCpLabels);
 function zoomStep(k) {
@@ -3553,7 +3319,7 @@ function setMode(m) {
   document.getElementById('hint').textContent = HINTS[m];
   syncCandPanelLayout();
   map.invalidateSize();
-  if (m === 'plan') { showDay('all'); requestAnimationFrame(syncPlanGuideSpacing); return; }
+  if (m === 'plan') return showDay('all');
   dayLayer.clearLayers(); stepMarkers = [];
   [sightLayer, ryokanLayer, routeLayer, spotLayer, airportLayer].forEach(l => map.addLayer(l));
   document.querySelectorAll('#candBtns [aria-pressed]').forEach(b => b.setAttribute('aria-pressed', 'true'));
@@ -3582,8 +3348,7 @@ syncFar();
 </script>
 
 <style id="uxFinalLayoutOverride">
-  /* Final UX: 일정 포함 장소와 추가 추천 장소는 위아래로 쌓고, 각 카드 목록만 좌우로 스크롤 */
-  #guideDock .guide-toolbar button:focus-visible, #guideDock .guide-action-btn:focus-visible, #guideDock .dock-toggle:focus-visible { outline:3px solid #74c0fc; outline-offset:2px; }
+  #nearBody .guide-toolbar button:focus-visible, #nearBody .guide-action-btn:focus-visible { outline:3px solid #74c0fc; outline-offset:2px; }
 </style>
 
 
@@ -3591,31 +3356,33 @@ syncFar();
 
 <style id="guideList">
   /* 근처 갈 만한 곳: 걸러 보는 단추 한 줄 + 카드 목록 */
-  #guideDock .guide-toolbar { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0; background: #fff; }
-  #guideDock .guide-toolbar button { min-height: 34px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 17px; background: #fff; color: #495057; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
-  #guideDock .guide-toolbar button.on { border-color: var(--brand-line); background: var(--brand-soft); color: var(--brand-ink); }
-  #guideDock .guide-toolbar [data-guide-share] { margin-left: auto; border-color: #343a40; background: #343a40; color: #fff; }
-  #guideDock .guide-toolbar small { flex-basis: 100%; color: var(--brand-ink); font-size: 13px; font-weight: 700; }
-  #guideDock .guide-toolbar small:empty { display: none; }
-  #guideDock .guide-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 8px; }
-  #guideDock .guide-card { display: flex; gap: 12px; min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 9px; line-height: 1.5; }
-  #guideDock .guide-thumb { flex: 0 0 96px; width: 96px; height: 84px; border-radius: 7px; object-fit: cover; background: #f1f3f5; }
-  #guideDock .guide-content { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-  #guideDock .guide-name { font-size: 15px; font-weight: 700; }
-  #guideDock .guide-name svg { width: 16px; height: 16px; margin-right: 2px; vertical-align: -3px; color: var(--muted); }
-  #guideDock .guide-io { margin-left: 6px; padding: 1px 7px; border-radius: 9px; background: #e7f5ff; color: #1971c2; font-size: 12px; white-space: nowrap; }
-  #guideDock .guide-card p { margin: 3px 0 0; color: #495057; font-size: 13px; }
-  #guideDock .guide-card p b { color: var(--muted); }
-  #guideDock .guide-actions { display: flex; align-items: center; gap: 14px; margin-top: auto; padding-top: 7px; font-size: 13px; }
-  #guideDock .guide-actions a { color: #1971c2; }
-  #guideDock .guide-action-btn { min-height: 34px; padding: 4px 12px; border: 1px solid #ced4da; border-radius: 8px; background: #fff; color: #343a40; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
-  #guideDock .guide-action-btn.selected { border-color: var(--brand-line); background: var(--brand-soft); color: var(--brand-ink); }
-  #guideDock .guide-foot { margin: 10px 2px 4px; color: var(--muted); font-size: 12px; }
-  #guideDock [hidden] { display: none; }
+  #nearBody h3 { margin: 4px 0 0; font-size: 15px; }
+  #nearBody h3 span { margin-left: 4px; color: var(--muted); font-size: 12px; font-weight: normal; }
+  #nearBody .guide-toolbar { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0; background: #fff; }
+  #nearBody .guide-toolbar button { min-height: 34px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 17px; background: #fff; color: #495057; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  #nearBody .guide-toolbar button.on { border-color: var(--brand-line); background: var(--brand-soft); color: var(--brand-ink); }
+  #nearBody .guide-toolbar [data-guide-share] { margin-left: auto; border-color: #343a40; background: #343a40; color: #fff; }
+  #nearBody .guide-toolbar small { flex-basis: 100%; color: var(--brand-ink); font-size: 13px; font-weight: 700; }
+  #nearBody .guide-toolbar small:empty { display: none; }
+  #nearBody .guide-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 8px; }
+  #nearBody .guide-card { display: flex; gap: 12px; min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 9px; line-height: 1.5; }
+  #nearBody .guide-thumb { flex: 0 0 96px; width: 96px; height: 84px; border-radius: 7px; object-fit: cover; background: #f1f3f5; }
+  #nearBody .guide-content { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  #nearBody .guide-name { font-size: 15px; font-weight: 700; }
+  #nearBody .guide-name svg { width: 16px; height: 16px; margin-right: 2px; vertical-align: -3px; color: var(--muted); }
+  #nearBody .guide-io { margin-left: 6px; padding: 1px 7px; border-radius: 9px; background: #e7f5ff; color: #1971c2; font-size: 12px; white-space: nowrap; }
+  #nearBody .guide-card p { margin: 3px 0 0; color: #495057; font-size: 13px; }
+  #nearBody .guide-card p b { color: var(--muted); }
+  #nearBody .guide-actions { display: flex; align-items: center; gap: 14px; margin-top: auto; padding-top: 7px; font-size: 13px; }
+  #nearBody .guide-actions a { color: #1971c2; }
+  #nearBody .guide-action-btn { min-height: 34px; padding: 4px 12px; border: 1px solid #ced4da; border-radius: 8px; background: #fff; color: #343a40; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  #nearBody .guide-action-btn.selected { border-color: var(--brand-line); background: var(--brand-soft); color: var(--brand-ink); }
+  #nearBody .guide-foot { margin: 10px 2px 4px; color: var(--muted); font-size: 12px; }
+  #nearBody [hidden] { display: none; }
   @media (max-width: 700px) {
-    #guideDock .guide-toolbar { gap: 4px; }
-    #guideDock .guide-toolbar button { padding: 5px 9px; }
-    #guideDock .guide-toolbar [data-guide-share] { flex-basis: 100%; }
+    #nearBody .guide-toolbar { gap: 4px; }
+    #nearBody .guide-toolbar button { padding: 5px 9px; }
+    #nearBody .guide-toolbar [data-guide-share] { flex-basis: 100%; }
   }
 </style>
 <style id="tourSameAsDestinationLayout">
@@ -3740,13 +3507,12 @@ syncFar();
     .tour-detail-card .ph { height:115px !important; }
   }
   .tour-detail-card .bd > a { color:#1971c2; }
-  @media (min-width:701px) { body[data-mode="plan"] .leaflet-control-attribution { position:fixed; top:0; right:0; } } /* 지도 출처가 가이드 밑에 안 깔리게 */
-  /* 움직임: 상세는 옆에서, 가이드와 휴대폰 상세는 아래에서 */
+  @media (min-width:701px) { body[data-mode="plan"] .leaflet-control-attribution { position:fixed; top:0; right:0; } } /* 지도 출처가 3일 표 밑에 안 깔리게 */
+  /* 움직임: 상세는 옆에서, 휴대폰 상세는 아래에서 */
   @keyframes slideUp { from { opacity:.35; transform:translateY(24px); } }
   @media (min-width:701px) { .cand-detail-open #candDetail { animation:tourSideIn .2s ease-out; } }
   @media (max-width:700px) { .cand-detail-open #candDetail, #tourDetail:not(.empty) { animation:slideUp .25s ease-out; } }
-  #guideDock.open .dock-content { animation:slideUp .25s ease-out; }
-  @media (prefers-reduced-motion:reduce) { #tourDetail:not(.empty), .cand-detail-open #candDetail, #guideDock.open .dock-content { animation:none !important; } }
+  @media (prefers-reduced-motion:reduce) { #tourDetail:not(.empty), .cand-detail-open #candDetail { animation:none !important; } }
 </style>
 <script id="tourSidePanelBehavior">
 (() => {
